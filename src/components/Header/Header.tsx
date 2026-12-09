@@ -37,7 +37,7 @@ export const Header = function Header() {
   });
 
   const isHidden =
-    pathname?.startsWith('/mentor') || pathname?.startsWith('/services');
+    pathname?.startsWith('/mentor') || pathname?.startsWith('/services') || pathname?.startsWith('/online-shops');
 
   useEffect(() => {
     const sentinel = sentinelRef.current;

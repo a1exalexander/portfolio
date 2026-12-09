@@ -23,11 +23,11 @@ export const FadeUp = ({
 }: FadeUpProps) => {
   const reduced = useReducedMotion();
 
-  if (reduced) return <div className={className}>{children}</div>;
-
   const initial = { opacity: 0, y };
   const visible = { opacity: 1, y: 0 };
-  const transition = { duration: 0.55, delay, ease: EASE };
+  // Keep the same motion.div for reduced motion: swapping to a plain div on the
+  // client leaves the server's opacity:0 style in place after hydration.
+  const transition = reduced ? { duration: 0 } : { duration: 0.55, delay, ease: EASE };
 
   if (inView) {
     return (
