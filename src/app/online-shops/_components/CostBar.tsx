@@ -3,10 +3,9 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import styles from "../page.module.css";
 
-// Shares are rough monthly $: domain ≈1, mail ≈4, hosting 20, DB 25.
+// Shares are rough monthly $: domain ≈1.5, hosting 20, DB 25.
 const SEGMENTS = [
   { label: "", grow: 2, bg: "#0E0E0E" },
-  { label: "Пошта", grow: 7, bg: "#FFFFFF" },
   { label: "Хостинг", grow: 20, bg: "#D9D5CC" },
   { label: "База даних", grow: 25, bg: "var(--accent)" },
 ];

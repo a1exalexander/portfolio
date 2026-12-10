@@ -118,18 +118,6 @@ const COSTS: Cost[] = [
     ],
   },
   {
-    name: "ПОШТА НА ДОМЕНІ",
-    legend: "#FFFFFF",
-    price: "$1–8",
-    per: "/ міс за скриньку",
-    text: "info@ваш-магазин.com.ua замість gmail. Zoho Mail — від $1, Google Workspace — від $7 (річна оплата).",
-    icon: null,
-    links: [
-      ["Zoho Mail", "https://www.zoho.com/mail/pricing.html"],
-      ["Google Workspace", "https://workspace.google.com/pricing"],
-    ],
-  },
-  {
     name: "ХОСТИНГ",
     legend: "#D9D5CC",
     price: "$20",
@@ -149,8 +137,19 @@ const COSTS: Cost[] = [
   },
 ];
 
-// Not part of the ≈$55: only if the shop needs them.
+// Not part of the ≈$47: only if the shop needs them.
 const OPTIONAL_COSTS: Cost[] = [
+  {
+    name: "Пошта на домені",
+    price: "$1–8",
+    per: "/ міс за скриньку",
+    text: "info@ваш-магазин.com.ua замість звичайної адреси. Не обов'язково — для листування з клієнтами цілком підійде і Gmail. Zoho Mail — від $1, Google Workspace — від $7 (річна оплата).",
+    icon: null,
+    links: [
+      ["Zoho Mail", "https://www.zoho.com/mail/pricing.html"],
+      ["Google Workspace", "https://workspace.google.com/pricing"],
+    ],
+  },
   {
     name: "Листи через Resend",
     price: "$0",
@@ -464,7 +463,7 @@ export default function OnlineShopsPage() {
               </div>
               <div className={styles.costTotal}>
                 <span className={`${styles.disp} ${styles.costTotalNum}`}>
-                  ≈ <CountUp to={55} prefix="$" />
+                  ≈ <CountUp to={47} prefix="$" />
                 </span>
                 <span className={styles.eyebrow}>на місяць, орієнтовно</span>
               </div>
@@ -481,7 +480,7 @@ export default function OnlineShopsPage() {
             </div>
 
             <FadeUp className={styles.optHead}>
-              <span className={styles.eyebrow}>За потреби — не входить у ≈ $55</span>
+              <span className={styles.eyebrow}>За потреби — не входить у ≈ $47</span>
             </FadeUp>
             <div className={styles.costGrid}>
               {OPTIONAL_COSTS.map((c, i) => (

@@ -78,7 +78,7 @@ export const Receipt = () => {
         <div className={styles.rDash} />
         <motion.div className={styles.rRow} variants={lineV} style={{ color: "#55534E" }}>
           <span>Утримання сайту*</span>
-          <span>≈ $55/міс</span>
+          <span>≈ $47/міс</span>
         </motion.div>
         <motion.div className={styles.rRow} variants={lineV} style={{ alignItems: "baseline" }}>
           <span style={{ fontWeight: 700, fontSize: 15, letterSpacing: "0.06em" }}>РАЗОМ</span>
@@ -86,7 +86,7 @@ export const Receipt = () => {
         </motion.div>
         <motion.div className={styles.barcode} variants={lineV} aria-hidden="true" />
         <motion.span className={styles.rFoot} variants={lineV}>
-          * Домен, пошта, хостинг і база даних — платите напряму сервісам. Деталі нижче.
+          * Домен, хостинг і база даних — платите напряму сервісам. Деталі нижче.
         </motion.span>
       </div>
       <div className={styles.perfB} aria-hidden="true" />
