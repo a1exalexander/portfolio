@@ -8,6 +8,7 @@ import { Footer, Header } from '../components';
 import './globals.css';
 
 const GOOGLE_ADS_ID = 'AW-18213227098';
+const GOOGLE_ADS_SHOPS_ID = 'AW-18627903018'; // "Online Shops" account, /online-shops
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.sashkoratushnyi.com'),
@@ -50,6 +51,7 @@ export default function RootLayout({
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
                 gtag('config', '${GOOGLE_ADS_ID}');
+                gtag('config', '${GOOGLE_ADS_SHOPS_ID}');
               `}
             </Script>
           </body>

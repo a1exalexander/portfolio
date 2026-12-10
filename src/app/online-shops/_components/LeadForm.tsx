@@ -21,8 +21,8 @@ declare global {
   }
 }
 
-// Same Google Ads conversion action as the /services request form
-const ADS_CONVERSION_ID = "AW-18213227098/osZiCKqp3LgcENqU3-xD";
+// "Online Shops" Google Ads account (272-152-5929), lead form conversion
+const ADS_CONVERSION_ID = "AW-18627903018/06NUCPeE3MkdEKr8vLJF";
 
 const initial: ShopLeadData = { contact: "", message: "" };
 
