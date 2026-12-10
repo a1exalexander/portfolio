@@ -148,7 +148,7 @@ const SCENES: { label: string; node: ReactNode }[] = [
           <span className={styles.hfMuted}>Львів, відд. №12</span>
         </M>
         <M v={popV} d={1.7} className={styles.hfToast}>
-          <Ok /> SMS: посилка на відділенні
+          <Ok /> Посилка у відділенні №12
         </M>
       </div>
     ),
@@ -197,7 +197,7 @@ export const HeroFlow = ({ className }: { className?: string }) => {
         </AnimatePresence>
       </div>
 
-      <div className={styles.hfSteps} role="tablist" aria-label="Шлях магазину: від розробки до доставки">
+      <div className={styles.hfSteps} role="tablist" aria-label="Шлях покупця: від кошика до доставки">
         {SCENES.map((s, i) => (
           <button
             key={s.label}

@@ -581,13 +581,13 @@ const AnalyticsMock = () => (
 
 /* ───────── grid ───────── */
 
-const Extra = ({ i, icon, children }: { i: number; icon: ReactNode; children: ReactNode }) => (
+const Extra = ({ i, icon, price, children }: { i: number; icon: ReactNode; price: string; children: ReactNode }) => (
   <Tile i={i} span={styles.span3} className={styles.tileDashed}>
     <div className={styles.adsLeft}>
       <span className={styles.logoBox}>{icon}</span>
       <span style={{ fontSize: 15 }}>{children}</span>
     </div>
-    <span className={styles.pill}>ОКРЕМО</span>
+    <span className={styles.pill}>{price}</span>
   </Tile>
 );
 
@@ -722,10 +722,10 @@ export const Bento = () => (
 
     <span className={`${styles.eyebrow} ${styles.span6} ${styles.bentoLabel}`}>За бажанням — окремо від $1000</span>
 
-    <Extra i={6} icon={<SiGoogleads size={20} color="#4285F4" aria-label="Google Ads" />}>
-      <b>Реклама в Google</b> — налаштую кампанію й фід товарів, щоб до вас приходили покупці.
+    <Extra i={6} price="$100" icon={<SiGoogleads size={20} color="#4285F4" aria-label="Google Ads" />}>
+      <b>Google Ads</b> — відстеження покупок і фід товарів для Google Merchant, щоб реклама приводила покупців.
     </Extra>
-    <Extra i={7} icon={<SiMeta size={20} color="#0866FF" aria-label="Meta" />}>
+    <Extra i={7} price="$100" icon={<SiMeta size={20} color="#0866FF" aria-label="Meta" />}>
       <b>Meta Pixel</b> — для реклами в Instagram і Facebook: рахує покупки й повертає тих, хто не купив.
     </Extra>
   </div>

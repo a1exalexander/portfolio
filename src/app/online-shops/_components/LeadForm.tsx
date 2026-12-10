@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { usePostHog } from "posthog-js/react";
 import {
   type ShopLeadData,
@@ -28,6 +29,14 @@ const initial: ShopLeadData = { contact: "", message: "" };
 // Placeholder alternates between the two accepted formats
 const PLACEHOLDERS = ["+380 67 123 45 67", "you@mail.com"];
 
+// Clickable prompts: each adds a labelled line to the message
+const PROMPTS = [
+  ["що продаєте", "Що продаю: "],
+  ["скільки товарів", "Скільки товарів: "],
+  ["сайти, які подобаються", "Подобаються сайти: "],
+  ["бажаний термін", "Бажаний термін: "],
+];
+
 export function LeadForm() {
   const posthog = usePostHog();
   const [data, setData] = useState<ShopLeadData>(initial);
@@ -37,6 +46,8 @@ export function LeadForm() {
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [ph, setPh] = useState(0);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const reduced = useReducedMotion();
   const kind = detectContactKind(data.contact);
 
   useEffect(() => {
@@ -48,6 +59,20 @@ export function LeadForm() {
   const set = (key: keyof ShopLeadData, value: string) => {
     setData((d) => ({ ...d, [key]: value }));
     setErrors((er) => ({ ...er, [key]: undefined }));
+  };
+
+  const addPrompt = (line: string) => {
+    const msg = data.message.trimEnd();
+    const next = msg.includes(line) ? msg : msg ? `${msg}\n${line}` : line;
+    set("message", next);
+    // Caret to the end of the new line, after React commits the value
+    requestAnimationFrame(() => {
+      const el = messageRef.current;
+      if (!el) return;
+      el.focus();
+      const at = next.indexOf(line) + line.length;
+      el.setSelectionRange(at, at);
+    });
   };
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
@@ -86,8 +111,22 @@ export function LeadForm() {
   if (sent) {
     return (
       <div className={styles.leadSent} role="status" aria-live="polite">
-        <strong>Дякую! Запит отримано.</strong>
-        <span>Скоро зв’яжуся з вами: {data.contact.trim()}.</span>
+        <motion.span
+          className={styles.leadSentIcon}
+          initial={reduced ? false : { scale: 0.4, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 420, damping: 16 }}
+          aria-hidden="true"
+        >
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+        </motion.span>
+        <strong className={styles.disp}>Дякую! Запит отримано.</strong>
+        <span>
+          Відповім протягом дня: <b>{data.contact.trim()}</b>
+        </span>
+        <span className={styles.leadSentSub}>Терміново? Напишіть у Telegram.</span>
       </div>
     );
   }
@@ -122,9 +161,23 @@ export function LeadForm() {
         )}
       </label>
 
-      <label className={styles.leadField}>
-        <span>Що потрібно</span>
+      <div className={styles.leadField}>
+        <label htmlFor="lead-message">Що потрібно</label>
+        <span className={styles.leadPrompts} role="group" aria-label="Підказки: додати рядок у повідомлення">
+          {PROMPTS.map(([chip, line]) => (
+            <button
+              key={chip}
+              type="button"
+              className={`${styles.leadPrompt} ${data.message.includes(line) ? styles.leadPromptOn : ""}`}
+              onClick={() => addPrompt(line)}
+            >
+              + {chip}
+            </button>
+          ))}
+        </span>
         <textarea
+          ref={messageRef}
+          id="lead-message"
           name="message"
           rows={4}
           placeholder="Продаю косметику, ~200 товарів, хочу запуститись до весни…"
@@ -139,7 +192,7 @@ export function LeadForm() {
             {errors.message}
           </em>
         )}
-      </label>
+      </div>
 
       {/* Honeypot: hidden from people, bots fill it */}
       <input

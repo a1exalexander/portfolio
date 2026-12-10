@@ -27,6 +27,7 @@ import { CostCalculator } from "./_components/CostCalculator";
 import { HeroFlow } from "./_components/HeroFlow";
 import { LeadForm } from "./_components/LeadForm";
 import { Receipt } from "./_components/Receipt";
+import { ShopMap } from "./_components/ShopMap";
 import { Steps } from "./_components/Steps";
 import styles from "./page.module.css";
 
@@ -245,7 +246,7 @@ const CASE_FACTS = [
   "Фід для Google Merchant і відстеження покупок у Google Ads",
 ];
 
-const TICKER = ["ШВИДКО", "З AI", "$1000", "НОВА ПОШТА", "PLATA BY MONO", "АДМІНКА", "ЛИСТИ Й SMS", "АНАЛІТИКА", "ВАШ ДОМЕН"];
+const TICKER = ["ШВИДКО", "З AI", "$1000", "НОВА ПОШТА", "PLATA BY MONO", "АДМІНКА", "ЛИСТИ КЛІЄНТАМ", "АНАЛІТИКА", "ВАШ ДОМЕН"];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -303,6 +304,7 @@ export default function OnlineShopsPage() {
           <nav className={styles.nav} aria-label="Навігація сторінкою">
             <a className={`${styles.ul} ${styles.navLink}`} href="#spec">Що входить</a>
             <a className={`${styles.ul} ${styles.navLink}`} href="#price">Ціна</a>
+            <a className={`${styles.ul} ${styles.navLink}`} href="#how">Як працює</a>
             <a className={`${styles.ul} ${styles.navLink}`} href="#costs">Витрати</a>
             <a className={`${styles.ul} ${styles.navLink}`} href="#case">Кейс</a>
             <a className={styles.navCta} href="#contact">
@@ -458,10 +460,28 @@ export default function OnlineShopsPage() {
           </div>
         </section>
 
-        {/* 03 COSTS */}
+        {/* 03 HOW IT WORKS */}
+        <section className={styles.section} id="how">
+          <FadeUp className={styles.sectionLabel}>
+            <span className={styles.eyebrow}>03 — Як це працює</span>
+          </FadeUp>
+          <div className={styles.sectionBody}>
+            <FadeUp className={styles.smHead}>
+              <h2 className={`${styles.disp} ${styles.sectionTitle}`}>Що відбувається, коли клієнт купує</h2>
+              <span className={styles.smDesc}>
+                Інтернет-магазин — це кілька сервісів, які працюють разом. Ось шлях одного замовлення й що за ним стоїть.
+              </span>
+            </FadeUp>
+            <FadeUp delay={0.1}>
+              <ShopMap />
+            </FadeUp>
+          </div>
+        </section>
+
+        {/* 04 COSTS */}
         <section className={styles.section} id="costs">
           <FadeUp className={styles.sectionLabel}>
-            <span className={styles.eyebrow}>03 — Витрати на сайт</span>
+            <span className={styles.eyebrow}>04 — Витрати на сайт</span>
           </FadeUp>
           <div className={styles.sectionBody}>
             <CostCalculator>
@@ -488,20 +508,20 @@ export default function OnlineShopsPage() {
           </div>
         </section>
 
-        {/* 04 STEPS */}
+        {/* 05 STEPS */}
         <section className={styles.section} id="steps">
           <FadeUp className={styles.sectionLabel}>
-            <span className={styles.eyebrow}>04 — Як це відбувається</span>
+            <span className={styles.eyebrow}>05 — Як це відбувається</span>
           </FadeUp>
           <div className={styles.sectionBody}>
             <Steps />
           </div>
         </section>
 
-        {/* 05 FAQ */}
+        {/* 06 FAQ */}
         <section className={styles.section} id="faq">
           <FadeUp className={styles.sectionLabel}>
-            <span className={styles.eyebrow}>05 — Питання</span>
+            <span className={styles.eyebrow}>06 — Питання</span>
           </FadeUp>
           <FadeUp className={styles.sectionBody}>
             <div className={styles.faq}>
@@ -518,10 +538,10 @@ export default function OnlineShopsPage() {
           </FadeUp>
         </section>
 
-        {/* 06 CASE */}
+        {/* 07 CASE */}
         <section className={styles.section} id="case">
           <FadeUp className={styles.sectionLabel}>
-            <span className={styles.eyebrow}>06 — Кейс</span>
+            <span className={styles.eyebrow}>07 — Кейс</span>
           </FadeUp>
           <div className={styles.sectionBody}>
             <FadeUp>
@@ -568,30 +588,35 @@ export default function OnlineShopsPage() {
           </div>
         </section>
 
-        {/* 07 CONTACT */}
+        {/* 08 CONTACT */}
         <section className={styles.contact} id="contact">
           <FadeUp>
             <div className={styles.contactCard}>
               <div className={styles.contactBlob} aria-hidden="true" />
-              <span className={styles.eyebrow} style={{ color: "#A8A49B" }}>
-                07 — Контакт
-              </span>
-              <h2 className={`${styles.disp} ${styles.h2}`}>
-                Обговоримо <span className={styles.hl}>ваш магазин</span>?
-              </h2>
-              <div className={styles.contactChips}>
-                <span className={styles.contactMuted}>Напишіть коротко:</span>
-                <span className={styles.contactChip}>що продаєте</span>
-                <span className={styles.contactChip}>скільки товарів</span>
-                <span className={styles.contactChip}>сайти, які подобаються</span>
-                <span className={styles.contactChip}>бажаний термін</span>
+              <div className={styles.contactDots} aria-hidden="true" />
+              <div className={styles.contactIntro}>
+                <span className={styles.eyebrow} style={{ color: "#A8A49B" }}>
+                  08 — Контакт
+                </span>
+                <h2 className={`${styles.disp} ${styles.h2}`}>
+                  Обговоримо <span className={styles.hl}>ваш магазин</span>?
+                </h2>
+                <p className={styles.contactLead}>
+                  Розкажіть коротко про ідею — підкажу, що входить у $1000 і коли зможемо запуститись.
+                </p>
+                <span className={styles.contactTrust}>
+                  <span className={styles.contactPulse} aria-hidden="true" />
+                  Відповідаю протягом дня
+                </span>
               </div>
-              <LeadForm />
-              <div className={styles.ctaRow}>
-                <span className={styles.contactMuted}>Або напряму:</span>
-                <ContactButton kind="telegram" className={`${styles.cta} ${styles.ctaOutlineLight}`} revealedClassName={styles.ctaRevealed} />
-                <ContactButton kind="phone" className={`${styles.cta} ${styles.ctaOutlineLight}`} revealedClassName={styles.ctaRevealed} />
-                <ContactButton kind="email" className={`${styles.cta} ${styles.ctaOutlineLight}`} revealedClassName={styles.ctaRevealed} />
+              <div className={styles.contactForm}>
+                <LeadForm />
+              </div>
+              <div className={styles.contactDirect}>
+                <span className={styles.contactMuted}>Або напряму</span>
+                <ContactButton kind="telegram" />
+                <ContactButton kind="phone" />
+                <ContactButton kind="email" />
               </div>
             </div>
           </FadeUp>
