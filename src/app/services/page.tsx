@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { AnimatedCard } from "../mentor/_components/AnimatedCard";
 import { FadeUp } from "../mentor/_components/FadeUp";
-import { PhoneLink } from "../mentor/_components/PhoneLink";
 import { HeroBody } from "./_components/HeroBody";
 import { ContactCTA } from "./_components/ContactCTA";
 import { CRTOverlay } from "./_components/CRTOverlay";
@@ -407,7 +406,6 @@ export default function ServicesPage() {
                 <a href={TELEGRAM} target="_blank" rel="noreferrer">
                   <IconTg /> Telegram
                 </a>
-                <PhoneLink />
               </div>
               <p className={styles.note}>
                 Базуюсь в м. Кременчук, Україна 🇺🇦 · працюю по всьому світу.

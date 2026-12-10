@@ -615,7 +615,6 @@ export default function OnlineShopsPage() {
               <div className={styles.contactDirect}>
                 <span className={styles.contactMuted}>Або напряму</span>
                 <ContactButton kind="telegram" />
-                <ContactButton kind="phone" />
                 <ContactButton kind="email" />
               </div>
             </div>

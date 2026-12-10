@@ -1,12 +1,11 @@
 import { FaGithub, FaLinkedinIn, FaTelegramPlane } from "react-icons/fa";
-import { FiArrowRight, FiArrowUpRight, FiCheck, FiGlobe, FiPhone } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiCheck, FiGlobe } from "react-icons/fi";
 import { HiOutlineMail } from "react-icons/hi";
 
 export const IconArrowR = FiArrowRight;
 export const IconArrowUpR = FiArrowUpRight;
 export const IconCheck = FiCheck;
 export const IconGlobe = FiGlobe;
-export const IconPhone = FiPhone;
 export const IconMail = HiOutlineMail;
 export const IconGh = FaGithub;
 export const IconLi = FaLinkedinIn;

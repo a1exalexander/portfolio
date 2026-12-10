@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePostHog } from "posthog-js/react";
 import { SiTelegram } from "react-icons/si";
-import { formatContactInput } from "@/lib/shop-lead-validation";
 import styles from "../page.module.css";
 
 const svg = (d: string) => (
@@ -15,7 +14,7 @@ const svg = (d: string) => (
 // Base64 so the contacts never appear as plain text in HTML, RSC payload or JS bundle.
 // The value is decoded only on click — crawlers see neither the value nor an href.
 const CONTACTS: Record<
-  "telegram" | "phone" | "email",
+  "telegram" | "email",
   {
     label: string;
     icon: ReactNode;
@@ -34,14 +33,6 @@ const CONTACTS: Record<
     encoded: "YTFleGFsZXhhbmRlcg==",
     show: (v) => `@${v}`,
     open: (v) => window.open(`https://t.me/${v}`, "_blank", "noopener,noreferrer"),
-  },
-  phone: {
-    label: "Телефон",
-    icon: svg("M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"),
-    action: "Подзвонити",
-    encoded: "KzM4MDY3OTM0MDc3Ng==", // same number as mentor/_components/PhoneLink
-    show: (v) => formatContactInput(v),
-    open: (v) => (window.location.href = `tel:${v}`),
   },
   email: {
     label: "Email",
