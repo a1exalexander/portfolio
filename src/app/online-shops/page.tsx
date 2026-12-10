@@ -1,17 +1,31 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { SiCloudflare, SiResend, SiSupabase, SiTwilio, SiVercel } from "react-icons/si";
+import {
+  SiAppwrite,
+  SiCloudflare,
+  SiDigitalocean,
+  SiDirectus,
+  SiFirebase,
+  SiGoogleads,
+  SiHetzner,
+  SiMeta,
+  SiNetlify,
+  SiPocketbase,
+  SiRailway,
+  SiRender,
+  SiStrapi,
+  SiSupabase,
+  SiVercel,
+} from "react-icons/si";
 import keenlyCatalog from "@/images/keenly-catalog.jpg";
 import keenlyMobile from "@/images/keenly-mobile.jpg";
 import { FadeUp } from "../mentor/_components/FadeUp";
 import { Bento } from "./_components/Bento";
 import { ContactButton } from "./_components/ContactButton";
-import { CostBar } from "./_components/CostBar";
-import { CountUp } from "./_components/CountUp";
+import { CostCalculator } from "./_components/CostCalculator";
 import { HeroFlow } from "./_components/HeroFlow";
 import { LeadForm } from "./_components/LeadForm";
-import { Logo } from "./_components/Logo";
 import { Receipt } from "./_components/Receipt";
 import { Steps } from "./_components/Steps";
 import styles from "./page.module.css";
@@ -95,6 +109,7 @@ type Cost = {
   text: string;
   icon: ReactNode;
   links: string[][];
+  alts?: { text: string; icons: ReactNode };
 };
 
 const COSTS: Cost[] = [
@@ -125,6 +140,18 @@ const COSTS: Cost[] = [
     text: "Тут «живе» сайт: швидко відкривається й працює 24/7. Безкоштовний план Vercel — лише для некомерційних сайтів, тож для магазину потрібен Pro.",
     icon: <SiVercel size={18} aria-label="Vercel" />,
     links: [["Vercel Pro", "https://vercel.com/pricing"]],
+    alts: {
+      text: "Або Netlify, Cloudflare, Railway, Render чи власний сервер (VPS)",
+      icons: (
+        <>
+          <SiNetlify aria-label="Netlify" />
+          <SiCloudflare aria-label="Cloudflare" />
+          <SiRailway aria-label="Railway" />
+          <SiRender aria-label="Render" />
+          <SiHetzner aria-label="Hetzner" />
+        </>
+      ),
+    },
   },
   {
     name: "БАЗА ДАНИХ",
@@ -134,92 +161,26 @@ const COSTS: Cost[] = [
     text: "Товари, замовлення, клієнти, фото. Pro-план — щоденні резервні копії й без «засинання» проєкту, як на безкоштовному.",
     icon: <SiSupabase size={20} color="#3ECF8E" aria-label="Supabase" />,
     links: [["Supabase Pro", "https://supabase.com/pricing"]],
-  },
-];
-
-// Not part of the ≈$47: only if the shop needs them.
-const OPTIONAL_COSTS: Cost[] = [
-  {
-    name: "Пошта на домені",
-    price: "$1–8",
-    per: "/ міс за скриньку",
-    text: "info@ваш-магазин.com.ua замість звичайної адреси. Не обов'язково — для листування з клієнтами цілком підійде і Gmail. Zoho Mail — від $1, Google Workspace — від $7 (річна оплата).",
-    icon: null,
-    links: [
-      ["Zoho Mail", "https://www.zoho.com/mail/pricing.html"],
-      ["Google Workspace", "https://workspace.google.com/pricing"],
-    ],
-  },
-  {
-    name: "Листи через Resend",
-    price: "$0",
-    per: "/ міс",
-    text: "Листи покупцям безкоштовні до 3000 на місяць — зазвичай цього вистачає. Підписка (від $20/міс) потрібна лише за справді великих обсягів.",
-    icon: <SiResend size={18} aria-label="Resend" />,
-    links: [["Resend", "https://resend.com/pricing"]],
-  },
-  {
-    name: "SMS через eSputnik",
-    price: "1,5–2 ₴",
-    per: "/ за SMS",
-    text: "Статуси замовлень і нагадування в SMS. Платите за кожне повідомлення + реєстрація імені відправника.",
-    icon: <Logo name="esputnik.png" alt="eSputnik" width={20} height={20} />,
-    links: [["eSputnik", "https://esputnik.com"]],
-  },
-  {
-    name: "SMS через Twilio",
-    price: "≈ $0,23",
-    per: "/ за SMS",
-    text: "Міжнародний сервіс: стабільно доставляє і в Україну, і за кордон. Дорожчий за eSputnik — має сенс, якщо продаєте не лише в Україні.",
-    icon: <SiTwilio size={20} color="#F22F46" aria-label="Twilio" />,
-    links: [["Twilio SMS Україна", "https://www.twilio.com/en-us/sms/pricing/ua"]],
-  },
-  {
-    name: "Сховище для фото",
-    price: "$0",
-    per: "/ міс",
-    text: "Фото товарів зберігаються в Cloudflare R2 або Amazon S3 — на безкоштовному плані, якого зазвичай вистачає. Платити (від $1/міс) доведеться лише за дуже великий каталог.",
-    icon: <SiCloudflare size={22} color="#F38020" aria-label="Cloudflare R2" />,
-    links: [
-      ["Cloudflare R2", "https://www.cloudflare.com/developer-platform/products/r2/"],
-      ["Amazon S3", "https://aws.amazon.com/s3/pricing/"],
-    ],
-  },
-  {
-    name: "AI в адмінці чи магазині",
-    price: "$5–30",
-    per: "/ міс",
-    text: "За бажанням: в адмінці AI допомагає додавати товари й тексти, у магазині — розумний пошук і рекомендації. Оплата за тарифами OpenAI чи Anthropic, залежно від кількості запитів.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z" />
-        <path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" />
-      </svg>
-    ),
-    links: [
-      ["OpenAI API", "https://openai.com/api/pricing"],
-      ["Anthropic API", "https://www.anthropic.com/pricing"],
-    ],
+    alts: {
+      text: "Або Firebase, Appwrite, PocketBase, чи Strapi / Directus на своєму сервері (DigitalOcean, Hetzner ≈ $6–12)",
+      icons: (
+        <>
+          <SiFirebase aria-label="Firebase" />
+          <SiAppwrite aria-label="Appwrite" />
+          <SiPocketbase aria-label="PocketBase" />
+          <SiStrapi aria-label="Strapi" />
+          <SiDirectus aria-label="Directus" />
+          <SiDigitalocean aria-label="DigitalOcean" />
+        </>
+      ),
+    },
   },
 ];
 
 const CostCard = ({ c }: { c: Cost }) => (
   <div className={`${styles.tile} ${styles.costCard}`}>
     <div className={styles.costTop}>
-      <div style={{ display: "flex", gap: 6 }}>
-        {c.icon ? (
-          <span className={styles.logoBox}>{c.icon}</span>
-        ) : (
-          <>
-            <span className={styles.logoBox}>
-              <Logo name="zoho-mail.png" alt="Zoho Mail" width={20} height={20} />
-            </span>
-            <span className={styles.logoBox}>
-              <Logo name="google-workspace.png" alt="Google Workspace" width={20} height={20} />
-            </span>
-          </>
-        )}
-      </div>
+      <span className={styles.logoBox}>{c.icon}</span>
       <div className={styles.costPrice}>
         <span className={`${styles.disp} ${styles.costNum}`}>{c.price}</span>
         <span className={styles.costPer}>{c.per}</span>
@@ -230,6 +191,12 @@ const CostCard = ({ c }: { c: Cost }) => (
       {c.name}
     </div>
     <span className={styles.costText}>{c.text}</span>
+    {c.alts && (
+      <span className={styles.alts}>
+        <span className={styles.altIcons}>{c.alts.icons}</span>
+        {c.alts.text}
+      </span>
+    )}
     <span className={styles.costLinks}>
       {c.links.map(([label, href], li) => (
         <span key={href}>
@@ -242,6 +209,32 @@ const CostCard = ({ c }: { c: Cost }) => (
     </span>
   </div>
 );
+
+// One-off work on top of the $1000, rough market prices for Ukraine.
+const SERVICES = [
+  {
+    name: "Google Ads",
+    price: "$100",
+    text: "Відстеження покупок і фід товарів для Google Merchant",
+    icon: <SiGoogleads size={18} color="#4285F4" aria-label="Google Ads" />,
+  },
+  {
+    name: "Meta Pixel",
+    price: "$100",
+    text: "Події покупок для реклами в Instagram і Facebook",
+    icon: <SiMeta size={18} color="#0866FF" aria-label="Meta" />,
+  },
+  {
+    name: "Теми й доробки",
+    price: "від $100",
+    text: "Різдвяне чи Halloween-оформлення, весняний розпродаж, нові блоки й правки",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" />
+      </svg>
+    ),
+  },
+];
 
 const CASE_FACTS = [
   "Запущено в листопаді 2026 замість сайту на Wix",
@@ -445,6 +438,23 @@ export default function OnlineShopsPage() {
               </FadeUp>
               <Receipt />
             </div>
+            <FadeUp className={styles.svcWrap}>
+              <span className={styles.eyebrow}>Окремі послуги</span>
+              <div className={styles.svcRow}>
+                {SERVICES.map((sv) => (
+                  <div key={sv.name} className={styles.svc}>
+                    <span className={`${styles.logoBox} ${styles.logoBoxSm}`}>{sv.icon}</span>
+                    <div className={styles.svcBody}>
+                      <span className={styles.svcTop}>
+                        <span className={styles.svcName}>{sv.name}</span>
+                        <span className={styles.svcPrice}>{sv.price}</span>
+                      </span>
+                      <span className={styles.svcText}>{sv.text}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </FadeUp>
           </div>
         </section>
 
@@ -454,41 +464,15 @@ export default function OnlineShopsPage() {
             <span className={styles.eyebrow}>03 — Витрати на сайт</span>
           </FadeUp>
           <div className={styles.sectionBody}>
-            <FadeUp className={styles.costHead}>
-              <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 520 }}>
-                <h2 className={`${styles.disp} ${styles.sectionTitle}`}>Щоб сайт працював, є щомісячні витрати</h2>
-                <span style={{ fontSize: 14, lineHeight: 1.6, color: "#55534E" }}>
-                  Як оренда для звичайного магазину. Платите напряму сервісам — усі акаунти оформлюються на вас.
-                </span>
+            <CostCalculator>
+              <div className={styles.costGrid}>
+                {COSTS.map((c, i) => (
+                  <FadeUp key={c.name} delay={i * 0.08}>
+                    <CostCard c={c} />
+                  </FadeUp>
+                ))}
               </div>
-              <div className={styles.costTotal}>
-                <span className={`${styles.disp} ${styles.costTotalNum}`}>
-                  ≈ <CountUp to={47} prefix="$" />
-                </span>
-                <span className={styles.eyebrow}>на місяць, орієнтовно</span>
-              </div>
-            </FadeUp>
-
-            <CostBar />
-
-            <div className={styles.costGrid}>
-              {COSTS.map((c, i) => (
-                <FadeUp key={c.name} delay={i * 0.08}>
-                  <CostCard c={c} />
-                </FadeUp>
-              ))}
-            </div>
-
-            <FadeUp className={styles.optHead}>
-              <span className={styles.eyebrow}>За потреби — не входить у ≈ $47</span>
-            </FadeUp>
-            <div className={styles.costGrid}>
-              {OPTIONAL_COSTS.map((c, i) => (
-                <FadeUp key={c.name} delay={i * 0.08}>
-                  <CostCard c={c} />
-                </FadeUp>
-              ))}
-            </div>
+            </CostCalculator>
 
             <FadeUp className={styles.note}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

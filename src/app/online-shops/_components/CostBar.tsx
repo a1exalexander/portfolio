@@ -3,12 +3,7 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import styles from "../page.module.css";
 
-// Shares are rough monthly $: domain ≈1.5, hosting 20, DB 25.
-const SEGMENTS = [
-  { label: "", grow: 2, bg: "#0E0E0E" },
-  { label: "Хостинг", grow: 20, bg: "#D9D5CC" },
-  { label: "База даних", grow: 25, bg: "var(--accent)" },
-];
+export type Segment = { key: string; label: string; grow: number; bg: string };
 
 const barV: Variants = {
   hidden: { clipPath: "inset(0 100% 0 0 round 10px)" },
@@ -23,7 +18,8 @@ const labelV: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.4 } },
 };
 
-export const CostBar = () => {
+// Segments with grow 0 stay mounted and collapse, so toggling animates via CSS flex-grow.
+export const CostBar = ({ segments }: { segments: Segment[] }) => {
   const reduced = useReducedMotion();
   return (
     <motion.div
@@ -34,11 +30,11 @@ export const CostBar = () => {
       whileInView="show"
       viewport={{ once: true, margin: "-60px 0px" }}
     >
-      {SEGMENTS.map((s) => (
+      {segments.map((s) => (
         <div
-          key={s.bg}
-          className={styles.seg}
-          style={{ flex: `${s.grow} 1 0`, background: s.bg, minWidth: s.label ? 0 : 20 }}
+          key={s.key}
+          className={`${styles.seg} ${s.grow ? "" : styles.segOff}`}
+          style={{ flexGrow: s.grow, background: s.bg, minWidth: s.label || !s.grow ? 0 : 20 }}
         >
           {s.label && <motion.span variants={labelV}>{s.label}</motion.span>}
         </div>
