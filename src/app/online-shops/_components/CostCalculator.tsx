@@ -8,8 +8,8 @@ import { CostBar, type Segment } from "./CostBar";
 import { CountUp } from "./CountUp";
 import { Logo } from "./Logo";
 
-// Rough monthly $: domain ≈1.5 + hosting 20 + DB 25.
-const BASE = 47;
+// Rough monthly $: domain ≈1.5 + hosting 20 + DB 25 ≈ 47, shown rounded to 50.
+const BASE = 50;
 const BASE_SEGMENTS: Segment[] = [
   { key: "domain", label: "", grow: 2, bg: "#0E0E0E" },
   { key: "hosting", label: "Хостинг", grow: 20, bg: "#D9D5CC" },
@@ -121,14 +121,14 @@ export const CostCalculator = ({ children }: { children: ReactNode }) => {
         <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 520 }}>
           <h2 className={`${styles.disp} ${styles.sectionTitle}`}>Щоб сайт працював, є щомісячні витрати</h2>
           <span style={{ fontSize: 14, lineHeight: 1.6, color: "#55534E" }}>
-            Як оренда для звичайного магазину. Платите напряму сервісам — усі акаунти оформлюються на вас.
+            Як оренда для звичайного магазину. Ці гроші йдуть не мені: ви платите напряму сервісам (домен, хостинг, база даних), і всі акаунти оформлюються на вас. Сума для інформації — може бути трохи менше або більше.
           </span>
         </div>
         <div className={styles.costTotal} aria-live="polite">
           <span className={`${styles.disp} ${styles.costTotalNum}`}>
             ≈ <CountUp to={total} prefix="$" duration={0.6} />
           </span>
-          <span className={styles.eyebrow}>на місяць, орієнтовно</span>
+          <span className={styles.eyebrow}>на місяць сервісам, орієнтовно</span>
         </div>
       </FadeUp>
 
