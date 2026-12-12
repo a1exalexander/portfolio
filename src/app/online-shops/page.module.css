@@ -2075,9 +2075,16 @@
   font-size: 13px;
   line-height: 1.5;
 }
+/* static list: a dot, not "+", so it doesn't look expandable */
 .caseFacts li::before {
-  content: "+";
-  font-weight: 700;
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 1px solid var(--ink);
 }
 @media (max-width: 560px) {
   .phone {
