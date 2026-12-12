@@ -29,6 +29,7 @@ import { LeadForm } from "./_components/LeadForm";
 import { Receipt } from "./_components/Receipt";
 import { ShopMap } from "./_components/ShopMap";
 import { Steps } from "./_components/Steps";
+import { Versus } from "./_components/Versus";
 import styles from "./page.module.css";
 
 const SITE_URL = "https://www.sashkoratushnyi.com";
@@ -379,6 +380,11 @@ export default function OnlineShopsPage() {
           </FadeUp>
           <Bento />
         </section>
+
+        {/* PLATFORM VS CUSTOM */}
+        <FadeUp>
+          <Versus />
+        </FadeUp>
 
         {/* 02 PRICE */}
         <section className={styles.section} id="price">
