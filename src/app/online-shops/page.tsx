@@ -154,11 +154,11 @@ const COSTS: Cost[] = [
       text: "Або Netlify, Cloudflare, Railway, Render чи власний сервер (VPS)",
       icons: (
         <>
-          <SiNetlify aria-label="Netlify" />
-          <SiCloudflare aria-label="Cloudflare" />
-          <SiRailway aria-label="Railway" />
-          <SiRender aria-label="Render" />
-          <SiHetzner aria-label="Hetzner" />
+          <SiNetlify aria-label="Netlify" style={{ ["--c" as string]: "#00C7B7" }} />
+          <SiCloudflare aria-label="Cloudflare" style={{ ["--c" as string]: "#F38020" }} />
+          <SiRailway aria-label="Railway" style={{ ["--c" as string]: "#0B0D0E" }} />
+          <SiRender aria-label="Render" style={{ ["--c" as string]: "#000000" }} />
+          <SiHetzner aria-label="Hetzner" style={{ ["--c" as string]: "#D50C2D" }} />
         </>
       ),
     },
@@ -176,12 +176,12 @@ const COSTS: Cost[] = [
       text: "Або Firebase, Appwrite, PocketBase, чи Strapi / Directus на своєму сервері (DigitalOcean, Hetzner ≈ $6–12)",
       icons: (
         <>
-          <SiFirebase aria-label="Firebase" />
-          <SiAppwrite aria-label="Appwrite" />
-          <SiPocketbase aria-label="PocketBase" />
-          <SiStrapi aria-label="Strapi" />
-          <SiDirectus aria-label="Directus" />
-          <SiDigitalocean aria-label="DigitalOcean" />
+          <SiFirebase aria-label="Firebase" style={{ ["--c" as string]: "#FFA000" }} />
+          <SiAppwrite aria-label="Appwrite" style={{ ["--c" as string]: "#FD366E" }} />
+          <SiPocketbase aria-label="PocketBase" style={{ ["--c" as string]: "#16161A" }} />
+          <SiStrapi aria-label="Strapi" style={{ ["--c" as string]: "#4945FF" }} />
+          <SiDirectus aria-label="Directus" style={{ ["--c" as string]: "#6644FF" }} />
+          <SiDigitalocean aria-label="DigitalOcean" style={{ ["--c" as string]: "#0080FF" }} />
         </>
       ),
     },
@@ -238,13 +238,27 @@ const SERVICES = [
   {
     name: "Теми й доробки",
     price: "від $100",
-    text: "Різдвяне чи Halloween-оформлення, весняний розпродаж, нові блоки й правки",
+    text: "Різдвяне чи Halloween-оформлення, весняний розпродаж, новий блок чи сторінка — разово",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" />
       </svg>
     ),
   },
+];
+
+// Ongoing support after launch: price is agreed individually.
+const SUPPORT_MODES = [
+  { name: "Погодинно", text: "Пишете, коли щось потрібно, — платите лише за витрачений час." },
+  { name: "Фіксовано на місяць", text: "Сума за місяць, а в ній — домовлений обсяг правок і задач." },
+];
+
+const SUPPORT_ITEMS = [
+  "Оновлення, безпека й резервні копії",
+  "Правки текстів, банерів і сторінок",
+  "Нові функції, інтеграції, звіти",
+  "Стежу, щоб усе працювало, і швидко лагоджу",
+  "Допомога з адмінкою й сервісами",
 ];
 
 const CASE_FACTS = [
@@ -457,7 +471,7 @@ export default function OnlineShopsPage() {
               <Receipt />
             </div>
             <FadeUp className={styles.svcWrap}>
-              <span className={styles.eyebrow}>Окремі послуги</span>
+              <span className={styles.eyebrow}>Разові доробки</span>
               <div className={styles.svcRow}>
                 {SERVICES.map((sv) => (
                   <div key={sv.name} className={styles.svc}>
@@ -471,6 +485,34 @@ export default function OnlineShopsPage() {
                     </div>
                   </div>
                 ))}
+              </div>
+            </FadeUp>
+            <FadeUp className={styles.svcWrap}>
+              <span className={styles.eyebrow}>Підтримка після запуску</span>
+              <div className={`${styles.tile} ${styles.support}`} data-focus="support">
+                <div className={styles.supportMain}>
+                  <div className={styles.supportHead}>
+                    <span className={`${styles.disp} ${styles.supportTitle}`}>Магазин на підтримці</span>
+                    <span className={styles.supportPrice}>за домовленістю</span>
+                  </div>
+                  <p className={styles.supportText}>
+                    Після запуску можу й далі вести ваш магазин: правки, нові функції, оновлення. Без пошуку нового
+                    розробника — я вже знаю ваш проєкт.
+                  </p>
+                  <div className={styles.supportModes}>
+                    {SUPPORT_MODES.map((m) => (
+                      <div key={m.name} className={styles.supportMode}>
+                        <span className={styles.supportModeName}>{m.name}</span>
+                        <span className={styles.svcText}>{m.text}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <ul className={styles.supportList}>
+                  {SUPPORT_ITEMS.map((it) => (
+                    <li key={it}>{it}</li>
+                  ))}
+                </ul>
               </div>
             </FadeUp>
           </div>

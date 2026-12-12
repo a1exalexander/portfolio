@@ -1637,6 +1637,18 @@
   font-size: 15px;
   color: var(--soft);
 }
+/* grey at rest, brand colours (--c) when the card is active */
+.altIcons svg {
+  transition: color 0.35s ease;
+}
+.costCard[data-active] .altIcons svg {
+  color: var(--c, currentColor);
+}
+@media (hover: hover) and (pointer: fine) {
+  .costCard:hover .altIcons svg {
+    color: var(--c, currentColor);
+  }
+}
 
 /* optional costs: compact checkbox tiles */
 .optGrid {
@@ -1764,6 +1776,102 @@
   font-size: 12px;
   line-height: 1.5;
   color: var(--muted);
+}
+
+/* ongoing support card */
+.support {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 22px;
+  border-radius: 16px;
+}
+.supportMain {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.supportHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+.supportTitle {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.supportPrice {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 1px solid var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.supportText {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.supportModes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 8px;
+}
+.supportMode {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+.supportModeName {
+  font-size: 13px;
+  font-weight: 700;
+}
+.supportList {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 24px;
+  border-left: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.supportList li {
+  display: flex;
+  gap: 10px;
+}
+.supportList li::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 1px solid var(--ink);
+}
+@media (max-width: 700px) {
+  .support {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px;
+  }
+  .supportList {
+    padding: 16px 0 0;
+    border-left: 0;
+    border-top: 1px dashed var(--line);
+  }
 }
 
 .note {
@@ -2432,36 +2540,6 @@ button.cc:hover .ccHint {
 }
 .leadField [aria-invalid="true"] {
   border-color: #ff9b7a;
-}
-.leadPrompts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.leadPrompt {
-  padding: 6px 12px;
-  border: 1px dashed #77746d;
-  border-radius: 999px;
-  background: transparent;
-  color: #c9c5bc;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-.leadPrompt:hover {
-  border-color: var(--paper);
-  color: var(--paper);
-}
-.leadPromptOn {
-  border-style: solid;
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--ink);
-}
-.leadPromptOn:hover {
-  border-color: var(--accent);
-  color: var(--ink);
 }
 .leadErr {
   font-style: normal;

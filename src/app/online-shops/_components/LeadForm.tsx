@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { usePostHog } from "posthog-js/react";
 import {
@@ -29,14 +29,6 @@ const initial: ShopLeadData = { contact: "", message: "" };
 // Placeholder alternates between the two accepted formats
 const PLACEHOLDERS = ["+380 67 123 45 67", "you@mail.com"];
 
-// Clickable prompts: each adds a labelled line to the message
-const PROMPTS = [
-  ["що продаєте", "Що продаю: "],
-  ["скільки товарів", "Скільки товарів: "],
-  ["сайти, які подобаються", "Подобаються сайти: "],
-  ["бажаний термін", "Бажаний термін: "],
-];
-
 export function LeadForm() {
   const posthog = usePostHog();
   const [data, setData] = useState<ShopLeadData>(initial);
@@ -46,7 +38,6 @@ export function LeadForm() {
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [ph, setPh] = useState(0);
-  const messageRef = useRef<HTMLTextAreaElement>(null);
   const reduced = useReducedMotion();
   const kind = detectContactKind(data.contact);
 
@@ -59,20 +50,6 @@ export function LeadForm() {
   const set = (key: keyof ShopLeadData, value: string) => {
     setData((d) => ({ ...d, [key]: value }));
     setErrors((er) => ({ ...er, [key]: undefined }));
-  };
-
-  const addPrompt = (line: string) => {
-    const msg = data.message.trimEnd();
-    const next = msg.includes(line) ? msg : msg ? `${msg}\n${line}` : line;
-    set("message", next);
-    // Caret to the end of the new line, after React commits the value
-    requestAnimationFrame(() => {
-      const el = messageRef.current;
-      if (!el) return;
-      el.focus();
-      const at = next.indexOf(line) + line.length;
-      el.setSelectionRange(at, at);
-    });
   };
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
@@ -163,20 +140,7 @@ export function LeadForm() {
 
       <div className={styles.leadField}>
         <label htmlFor="lead-message">Що потрібно</label>
-        <span className={styles.leadPrompts} role="group" aria-label="Підказки: додати рядок у повідомлення">
-          {PROMPTS.map(([chip, line]) => (
-            <button
-              key={chip}
-              type="button"
-              className={`${styles.leadPrompt} ${data.message.includes(line) ? styles.leadPromptOn : ""}`}
-              onClick={() => addPrompt(line)}
-            >
-              + {chip}
-            </button>
-          ))}
-        </span>
         <textarea
-          ref={messageRef}
           id="lead-message"
           name="message"
           rows={4}
