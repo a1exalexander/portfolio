@@ -28,6 +28,7 @@ import { HeroFlow } from "./_components/HeroFlow";
 import { LeadForm } from "./_components/LeadForm";
 import { Receipt } from "./_components/Receipt";
 import { ShopMap } from "./_components/ShopMap";
+import { ScrollFocus } from "./_components/useScrollFocus";
 import { Steps } from "./_components/Steps";
 import { Versus } from "./_components/Versus";
 import styles from "./page.module.css";
@@ -184,7 +185,7 @@ const COSTS: Cost[] = [
 ];
 
 const CostCard = ({ c }: { c: Cost }) => (
-  <div className={`${styles.tile} ${styles.costCard}`} data-cost={c.key}>
+  <div className={`${styles.tile} ${styles.costCard}`} data-cost={c.key} data-focus={c.key}>
     <div className={styles.costTop}>
       <span className={styles.logoBox}>{c.icon}</span>
       <div className={styles.costPrice}>
@@ -319,6 +320,7 @@ export default function OnlineShopsPage() {
         </div>
       </header>
 
+      <ScrollFocus />
       <main className={styles.wrap} id="top">
         {/* HERO */}
         <section className={styles.hero}>
@@ -555,7 +557,7 @@ export default function OnlineShopsPage() {
           </FadeUp>
           <div className={styles.sectionBody}>
             <FadeUp>
-              <a className={styles.caseLink} href="https://keenly.shop/" target="_blank" rel="noopener noreferrer">
+              <a className={styles.caseLink} data-focus="case" href="https://keenly.shop/" target="_blank" rel="noopener noreferrer">
                 <div className={styles.caseStage}>
                   <div className={styles.caseShot}>
                     <div className={styles.browserBar} aria-hidden="true">

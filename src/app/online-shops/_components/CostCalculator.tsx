@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { SiAmazons3, SiClaude, SiCloudflare, SiOpenai, SiResend, SiSendgrid, SiTwilio } from "react-icons/si";
 import { FadeUp } from "../../mentor/_components/FadeUp";
 import styles from "../page.module.css";
 import { CostBar, type Segment } from "./CostBar";
 import { CountUp } from "./CountUp";
 import { Logo } from "./Logo";
+import { useScrollFocus } from "./useScrollFocus";
 
 // Rough monthly $: domain ≈1.5 + hosting 20 + DB 25 ≈ 47, shown rounded to 50.
 const BASE = 50;
@@ -100,85 +101,12 @@ const OPTIONS: Option[] = [
   },
 ];
 
-// Highlights one base-cost card (and its bar segment): on hover where a real
-// pointer exists, otherwise the card that sits in the middle of the screen
-// while scrolling (phones, where the cards stack in one column).
-const useFocusedCard = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState<string | null>(null);
-
-  useEffect(() => {
-    const root = ref.current;
-    if (!root) return;
-    const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-cost]"));
-    if (!cards.length) return;
-
-    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
-    let cleanup = () => {};
-
-    const setup = () => {
-      cleanup();
-      setActive(null);
-      if (mq.matches) {
-        const offs = cards.map((el) => {
-          const enter = () => setActive(el.dataset.cost ?? null);
-          const leave = () => setActive((k) => (k === el.dataset.cost ? null : k));
-          el.addEventListener("pointerenter", enter);
-          el.addEventListener("pointerleave", leave);
-          return () => {
-            el.removeEventListener("pointerenter", enter);
-            el.removeEventListener("pointerleave", leave);
-          };
-        });
-        cleanup = () => offs.forEach((off) => off());
-      } else {
-        // A thin band around the vertical centre of the viewport: whichever
-        // card crosses it is "in focus".
-        const seen = new Set<HTMLElement>();
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => (e.isIntersecting ? seen.add(e.target as HTMLElement) : seen.delete(e.target as HTMLElement)));
-            const mid = window.innerHeight / 2;
-            let best: HTMLElement | null = null;
-            let bestD = Infinity;
-            seen.forEach((el) => {
-              const r = el.getBoundingClientRect();
-              const d = Math.abs(r.top + r.height / 2 - mid);
-              if (d < bestD) {
-                bestD = d;
-                best = el;
-              }
-            });
-            setActive(best ? (best as HTMLElement).dataset.cost ?? null : null);
-          },
-          { rootMargin: "-40% 0px -40% 0px" },
-        );
-        cards.forEach((el) => io.observe(el));
-        cleanup = () => io.disconnect();
-      }
-    };
-
-    setup();
-    mq.addEventListener("change", setup);
-    return () => {
-      mq.removeEventListener("change", setup);
-      cleanup();
-    };
-  }, []);
-
-  // Reflect the state on the server-rendered cards.
-  useEffect(() => {
-    ref.current?.querySelectorAll<HTMLElement>("[data-cost]").forEach((el) => {
-      el.toggleAttribute("data-active", el.dataset.cost === active);
-    });
-  }, [active]);
-
-  return { ref, active };
-};
-
 export const CostCalculator = ({ children }: { children: ReactNode }) => {
   const [on, setOn] = useState<Set<string>>(() => new Set());
-  const focus = useFocusedCard();
+  // Base-cost cards: highlighted on hover (mouse) or scroll focus (touch),
+  // together with their segment in the bar.
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const activeCost = useScrollFocus(cardsRef, "[data-cost]", { hover: true });
   const toggle = (key: string) =>
     setOn((prev) => {
       const next = new Set(prev);
@@ -209,9 +137,9 @@ export const CostCalculator = ({ children }: { children: ReactNode }) => {
         </div>
       </FadeUp>
 
-      <CostBar segments={segments} active={focus.active} />
+      <CostBar segments={segments} active={activeCost} />
 
-      <div ref={focus.ref} style={{ display: "contents" }}>
+      <div ref={cardsRef} style={{ display: "contents" }}>
         {children}
       </div>
 

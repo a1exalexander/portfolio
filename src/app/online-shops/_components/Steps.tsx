@@ -45,7 +45,7 @@ export const Steps = () => {
     >
       <motion.span className={styles.tline} variants={lineV} aria-hidden="true" />
       {STEPS.map((s) => (
-        <motion.li key={s.n} className={styles.step} variants={stepV}>
+        <motion.li key={s.n} className={styles.step} variants={stepV} data-focus={`step-${s.n}`}>
           <motion.span className={`${styles.dot} ${styles.disp}`} variants={dotV} aria-hidden="true">
             {s.n}
           </motion.span>
