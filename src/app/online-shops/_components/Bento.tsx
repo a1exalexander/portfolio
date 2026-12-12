@@ -93,7 +93,9 @@ const Tile = ({ i, span, className, children }: TileProps) => {
       whileInView="show"
       viewport={{ once: true, margin: "-80px 0px" }}
     >
-      <div className={`${styles.tile} ${className ?? ""}`}>{children}</div>
+      <div className={`${styles.tile} ${className ?? ""}`} data-focus={`tile-${i}`}>
+        {children}
+      </div>
     </motion.div>
   );
 };

@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { SiAmazons3, SiClaude, SiCloudflare, SiOpenai, SiResend, SiSendgrid, SiTwilio } from "react-icons/si";
 import { FadeUp } from "../../mentor/_components/FadeUp";
 import styles from "../page.module.css";
 import { CostBar, type Segment } from "./CostBar";
 import { CountUp } from "./CountUp";
 import { Logo } from "./Logo";
+import { useScrollFocus } from "./useScrollFocus";
 
 // Rough monthly $: domain ≈1.5 + hosting 20 + DB 25 ≈ 47, shown rounded to 50.
 const BASE = 50;
@@ -102,6 +103,10 @@ const OPTIONS: Option[] = [
 
 export const CostCalculator = ({ children }: { children: ReactNode }) => {
   const [on, setOn] = useState<Set<string>>(() => new Set());
+  // Base-cost cards: highlighted on hover (mouse) or scroll focus (touch),
+  // together with their segment in the bar.
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const activeCost = useScrollFocus(cardsRef, "[data-cost]", { hover: true });
   const toggle = (key: string) =>
     setOn((prev) => {
       const next = new Set(prev);
@@ -132,9 +137,11 @@ export const CostCalculator = ({ children }: { children: ReactNode }) => {
         </div>
       </FadeUp>
 
-      <CostBar segments={segments} />
+      <CostBar segments={segments} active={activeCost} />
 
-      {children}
+      <div ref={cardsRef} style={{ display: "contents" }}>
+        {children}
+      </div>
 
       <FadeUp className={styles.optHead}>
         <span className={styles.eyebrow}>За потреби — відмітьте, і сума оновиться</span>

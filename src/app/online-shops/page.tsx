@@ -28,6 +28,7 @@ import { HeroFlow } from "./_components/HeroFlow";
 import { LeadForm } from "./_components/LeadForm";
 import { Receipt } from "./_components/Receipt";
 import { ShopMap } from "./_components/ShopMap";
+import { ScrollFocus } from "./_components/useScrollFocus";
 import { Steps } from "./_components/Steps";
 import { Versus } from "./_components/Versus";
 import styles from "./page.module.css";
@@ -98,12 +99,17 @@ const FAQ_ITEMS = [
     a: "Так. Перенесу товари й налаштую переадресацію зі старих адрес, щоб не втратити позиції в Google. Обсяг переносу оцінимо заздалегідь.",
   },
   {
+    q: "Скільки мов може бути на сайті?",
+    a: "Скільки завгодно: українська, англійська, польська чи будь-яка інша. Мови можна додати одразу або пізніше, а з AI переклад товарів і сторінок робиться швидко.",
+  },
+  {
     q: "А якщо потрібно більше, ніж входить у $1000?",
     a: "Зроблю будь-що під ваш запит: інтеграції з CRM чи обліком, програму лояльності, конструктор товару тощо. Додаткові функції, рекламу чи великий обсяг правок оцінюю окремо — заздалегідь і з чіткою ціною.",
   },
 ];
 
 type Cost = {
+  key: string;
   name: string;
   legend?: string;
   price: string;
@@ -116,6 +122,7 @@ type Cost = {
 
 const COSTS: Cost[] = [
   {
+    key: "domain",
     name: "ДОМЕН",
     legend: "#0E0E0E",
     price: "$10–20",
@@ -135,6 +142,7 @@ const COSTS: Cost[] = [
     ],
   },
   {
+    key: "hosting",
     name: "ХОСТИНГ",
     legend: "#D9D5CC",
     price: "$20",
@@ -156,6 +164,7 @@ const COSTS: Cost[] = [
     },
   },
   {
+    key: "db",
     name: "БАЗА ДАНИХ",
     legend: "var(--accent)",
     price: "$25",
@@ -180,7 +189,7 @@ const COSTS: Cost[] = [
 ];
 
 const CostCard = ({ c }: { c: Cost }) => (
-  <div className={`${styles.tile} ${styles.costCard}`}>
+  <div className={`${styles.tile} ${styles.costCard}`} data-cost={c.key} data-focus={c.key}>
     <div className={styles.costTop}>
       <span className={styles.logoBox}>{c.icon}</span>
       <div className={styles.costPrice}>
@@ -243,7 +252,7 @@ const CASE_FACTS = [
   "Оплата через monobank: картка, Apple Pay, Google Pay",
   "Нова Пошта: відділення, поштомати, статуси доставки",
   "Адмінка з AI: переклади, SEO й описи товарів за фото",
-  "Дві мови, листи клієнтам, «повідомити про наявність»",
+  "Будь-яка кількість мов, листи клієнтам, «повідомити про наявність»",
   "Фід для Google Merchant і відстеження покупок у Google Ads",
 ];
 
@@ -315,6 +324,7 @@ export default function OnlineShopsPage() {
         </div>
       </header>
 
+      <ScrollFocus />
       <main className={styles.wrap} id="top">
         {/* HERO */}
         <section className={styles.hero}>
@@ -551,7 +561,7 @@ export default function OnlineShopsPage() {
           </FadeUp>
           <div className={styles.sectionBody}>
             <FadeUp>
-              <a className={styles.caseLink} href="https://keenly.shop/" target="_blank" rel="noopener noreferrer">
+              <a className={styles.caseLink} data-focus="case" href="https://keenly.shop/" target="_blank" rel="noopener noreferrer">
                 <div className={styles.caseStage}>
                   <div className={styles.caseShot}>
                     <div className={styles.browserBar} aria-hidden="true">

@@ -443,7 +443,15 @@
   overflow: hidden;
   transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
 }
-.tile:hover {
+/* Hover only for real pointers (no sticky hover after a tap on phones);
+   on touch, useScrollFocus sets [data-active] on the card in the middle. */
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+}
+.tile[data-active] {
   transform: translateY(-3px);
   box-shadow: 6px 6px 0 var(--ink);
 }
@@ -463,7 +471,12 @@
   align-items: center;
   justify-content: space-between;
 }
-.tileDashed:hover {
+@media (hover: hover) and (pointer: fine) {
+  .tileDashed:hover {
+    background: var(--card);
+  }
+}
+.tileDashed[data-active] {
   background: var(--card);
 }
 .tileHead {
@@ -1537,6 +1550,13 @@
 .segOff {
   padding: 0;
 }
+/* a base-cost card is in focus: dim the other segments */
+.seg {
+  transition: flex-grow 0.45s var(--ease), padding 0.45s var(--ease), opacity 0.3s ease;
+}
+.costBar[data-focus] .seg:not(.segActive) {
+  opacity: 0.28;
+}
 .seg + .segOff {
   border-left-width: 0;
 }
@@ -1550,6 +1570,7 @@
   border-radius: 16px;
   gap: 14px;
 }
+
 .costTop {
   display: flex;
   justify-content: space-between;
@@ -1796,7 +1817,12 @@
   font-weight: 600;
   transition: background-color 0.3s ease;
 }
-.step:hover .dot {
+@media (hover: hover) and (pointer: fine) {
+  .step:hover .dot {
+    background: var(--accent);
+  }
+}
+.step[data-active] .dot {
   background: var(--accent);
 }
 .stepHead {
@@ -1951,7 +1977,12 @@
   height: auto;
   transition: transform 0.6s var(--ease);
 }
-.caseLink:hover .caseShot img {
+@media (hover: hover) and (pointer: fine) {
+  .caseLink:hover .caseShot img {
+    transform: scale(1.02);
+  }
+}
+.caseLink[data-active] .caseShot img {
   transform: scale(1.02);
 }
 .browserBar {
@@ -1995,7 +2026,12 @@
   height: auto;
   border-radius: 18px;
 }
-.caseLink:hover .phone {
+@media (hover: hover) and (pointer: fine) {
+  .caseLink:hover .phone {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+}
+.caseLink[data-active] .phone {
   transform: translateY(-8px) rotate(-1.5deg);
 }
 .caseMeta {
@@ -2014,7 +2050,12 @@
   display: inline-block;
   transition: transform 0.3s var(--ease);
 }
-.caseLink:hover .caseArrow {
+@media (hover: hover) and (pointer: fine) {
+  .caseLink:hover .caseArrow {
+    transform: translate(4px, -4px);
+  }
+}
+.caseLink[data-active] .caseArrow {
   transform: translate(4px, -4px);
 }
 .caseFacts {
@@ -2034,9 +2075,16 @@
   font-size: 13px;
   line-height: 1.5;
 }
+/* static list: a dot, not "+", so it doesn't look expandable */
 .caseFacts li::before {
-  content: "+";
-  font-weight: 700;
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 1px solid var(--ink);
 }
 @media (max-width: 560px) {
   .phone {
