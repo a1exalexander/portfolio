@@ -104,6 +104,7 @@ const FAQ_ITEMS = [
 ];
 
 type Cost = {
+  key: string;
   name: string;
   legend?: string;
   price: string;
@@ -116,6 +117,7 @@ type Cost = {
 
 const COSTS: Cost[] = [
   {
+    key: "domain",
     name: "ДОМЕН",
     legend: "#0E0E0E",
     price: "$10–20",
@@ -135,6 +137,7 @@ const COSTS: Cost[] = [
     ],
   },
   {
+    key: "hosting",
     name: "ХОСТИНГ",
     legend: "#D9D5CC",
     price: "$20",
@@ -156,6 +159,7 @@ const COSTS: Cost[] = [
     },
   },
   {
+    key: "db",
     name: "БАЗА ДАНИХ",
     legend: "var(--accent)",
     price: "$25",
@@ -180,7 +184,7 @@ const COSTS: Cost[] = [
 ];
 
 const CostCard = ({ c }: { c: Cost }) => (
-  <div className={`${styles.tile} ${styles.costCard}`}>
+  <div className={`${styles.tile} ${styles.costCard}`} data-cost={c.key}>
     <div className={styles.costTop}>
       <span className={styles.logoBox}>{c.icon}</span>
       <div className={styles.costPrice}>

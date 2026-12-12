@@ -1537,6 +1537,13 @@
 .segOff {
   padding: 0;
 }
+/* a base-cost card is in focus: dim the other segments */
+.seg {
+  transition: flex-grow 0.45s var(--ease), padding 0.45s var(--ease), opacity 0.3s ease;
+}
+.costBar[data-focus] .seg:not(.segActive) {
+  opacity: 0.28;
+}
 .seg + .segOff {
   border-left-width: 0;
 }
@@ -1549,6 +1556,16 @@
   padding: 22px;
   border-radius: 16px;
   gap: 14px;
+}
+/* highlight is driven by JS (hover on desktop, scroll focus on phones),
+   so a tap doesn't leave a sticky :hover behind */
+.costCard:hover {
+  transform: none;
+  box-shadow: none;
+}
+.costCard[data-active] {
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0 var(--ink);
 }
 .costTop {
   display: flex;

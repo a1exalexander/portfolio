@@ -19,12 +19,13 @@ const labelV: Variants = {
 };
 
 // Segments with grow 0 stay mounted and collapse, so toggling animates via CSS flex-grow.
-export const CostBar = ({ segments }: { segments: Segment[] }) => {
+export const CostBar = ({ segments, active = null }: { segments: Segment[]; active?: string | null }) => {
   const reduced = useReducedMotion();
   return (
     <motion.div
       className={styles.costBar}
       aria-hidden="true"
+      data-focus={active ? "" : undefined}
       variants={barV}
       initial={reduced ? false : "hidden"}
       whileInView="show"
@@ -33,7 +34,7 @@ export const CostBar = ({ segments }: { segments: Segment[] }) => {
       {segments.map((s) => (
         <div
           key={s.key}
-          className={`${styles.seg} ${s.grow ? "" : styles.segOff}`}
+          className={`${styles.seg} ${s.grow ? "" : styles.segOff} ${active === s.key ? styles.segActive : ""}`}
           style={{ flexGrow: s.grow, background: s.bg, minWidth: s.label || !s.grow ? 0 : 20 }}
         >
           {s.label && <motion.span variants={labelV}>{s.label}</motion.span>}
