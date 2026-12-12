@@ -1637,6 +1637,18 @@
   font-size: 15px;
   color: var(--soft);
 }
+/* grey at rest, brand colours (--c) when the card is active */
+.altIcons svg {
+  transition: color 0.35s ease;
+}
+.costCard[data-active] .altIcons svg {
+  color: var(--c, currentColor);
+}
+@media (hover: hover) and (pointer: fine) {
+  .costCard:hover .altIcons svg {
+    color: var(--c, currentColor);
+  }
+}
 
 /* optional costs: compact checkbox tiles */
 .optGrid {
@@ -2528,36 +2540,6 @@ button.cc:hover .ccHint {
 }
 .leadField [aria-invalid="true"] {
   border-color: #ff9b7a;
-}
-.leadPrompts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.leadPrompt {
-  padding: 6px 12px;
-  border: 1px dashed #77746d;
-  border-radius: 999px;
-  background: transparent;
-  color: #c9c5bc;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-.leadPrompt:hover {
-  border-color: var(--paper);
-  color: var(--paper);
-}
-.leadPromptOn {
-  border-style: solid;
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--ink);
-}
-.leadPromptOn:hover {
-  border-color: var(--accent);
-  color: var(--ink);
 }
 .leadErr {
   font-style: normal;

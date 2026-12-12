@@ -154,11 +154,11 @@ const COSTS: Cost[] = [
       text: "Або Netlify, Cloudflare, Railway, Render чи власний сервер (VPS)",
       icons: (
         <>
-          <SiNetlify aria-label="Netlify" />
-          <SiCloudflare aria-label="Cloudflare" />
-          <SiRailway aria-label="Railway" />
-          <SiRender aria-label="Render" />
-          <SiHetzner aria-label="Hetzner" />
+          <SiNetlify aria-label="Netlify" style={{ ["--c" as string]: "#00C7B7" }} />
+          <SiCloudflare aria-label="Cloudflare" style={{ ["--c" as string]: "#F38020" }} />
+          <SiRailway aria-label="Railway" style={{ ["--c" as string]: "#0B0D0E" }} />
+          <SiRender aria-label="Render" style={{ ["--c" as string]: "#000000" }} />
+          <SiHetzner aria-label="Hetzner" style={{ ["--c" as string]: "#D50C2D" }} />
         </>
       ),
     },
@@ -176,12 +176,12 @@ const COSTS: Cost[] = [
       text: "Або Firebase, Appwrite, PocketBase, чи Strapi / Directus на своєму сервері (DigitalOcean, Hetzner ≈ $6–12)",
       icons: (
         <>
-          <SiFirebase aria-label="Firebase" />
-          <SiAppwrite aria-label="Appwrite" />
-          <SiPocketbase aria-label="PocketBase" />
-          <SiStrapi aria-label="Strapi" />
-          <SiDirectus aria-label="Directus" />
-          <SiDigitalocean aria-label="DigitalOcean" />
+          <SiFirebase aria-label="Firebase" style={{ ["--c" as string]: "#FFA000" }} />
+          <SiAppwrite aria-label="Appwrite" style={{ ["--c" as string]: "#FD366E" }} />
+          <SiPocketbase aria-label="PocketBase" style={{ ["--c" as string]: "#16161A" }} />
+          <SiStrapi aria-label="Strapi" style={{ ["--c" as string]: "#4945FF" }} />
+          <SiDirectus aria-label="Directus" style={{ ["--c" as string]: "#6644FF" }} />
+          <SiDigitalocean aria-label="DigitalOcean" style={{ ["--c" as string]: "#0080FF" }} />
         </>
       ),
     },
