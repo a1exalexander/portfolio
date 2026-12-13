@@ -2205,7 +2205,61 @@
   }
 }
 
-/* ───────── 08 contact ───────── */
+/* ───────── 06 about ───────── */
+.page .byline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.avatarSm {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+}
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+  color: var(--ink);
+}
+.aboutHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.avatar {
+  flex: none;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+}
+.aboutName {
+  font-size: 18px;
+  font-weight: 600;
+}
+.aboutRole {
+  font-size: 13px;
+  color: var(--muted);
+}
+.aboutFacts {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  max-width: 640px;
+}
+.page .aboutMore {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* ───────── 09 contact ───────── */
 .contact {
   padding: 24px 0 0;
   scroll-margin-top: 80px;

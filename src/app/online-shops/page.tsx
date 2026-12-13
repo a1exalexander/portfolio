@@ -20,6 +20,8 @@ import {
 } from "react-icons/si";
 import keenlyCatalog from "@/images/keenly-catalog.jpg";
 import keenlyMobile from "@/images/keenly-mobile.jpg";
+import meAvatar from "@/images/me-avatar.jpg";
+import meWithLapsi from "@/images/me-with-lapsi.jpg";
 import { FadeUp } from "../mentor/_components/FadeUp";
 import { Bento } from "./_components/Bento";
 import { ContactButton } from "./_components/ContactButton";
@@ -270,6 +272,13 @@ const CASE_FACTS = [
   "Фід для Google Merchant і відстеження покупок у Google Ads",
 ];
 
+const ABOUT_FACTS = [
+  "У веброзробці з 2018 року",
+  "Front-end у Namecheap, з 2024",
+  "CTO й співзасновник агенції Merge, 2018–2024",
+  "SaaS, fintech, crypto, e-commerce",
+];
+
 const TICKER = ["ШВИДКО", "З AI", "$1000", "НОВА ПОШТА", "PLATA BY MONO", "АДМІНКА", "ЛИСТИ КЛІЄНТАМ", "АНАЛІТИКА", "ВАШ ДОМЕН"];
 
 const jsonLd = {
@@ -286,6 +295,7 @@ const jsonLd = {
         "@type": "Person",
         "@id": `${SITE_URL}/#person`,
         name: "Олександр Ратушний",
+        jobTitle: "Веброзробник",
         url: SITE_URL,
       },
       areaServed: { "@type": "Country", name: "Україна" },
@@ -364,6 +374,12 @@ export default function OnlineShopsPage() {
                 ЩО ВХОДИТЬ У $1000
               </a>
             </div>
+            <a className={styles.byline} href="#about">
+              <Image className={styles.avatarSm} src={meAvatar} alt="" placeholder="blur" sizes="28px" />
+              <span>
+                <span className={styles.ul}>Олександр Ратушний</span> · веброзробник, 8+ років досвіду
+              </span>
+            </a>
           </div>
 
           <HeroFlow className={`${styles.up} ${styles.d4}`} />
@@ -576,10 +592,48 @@ export default function OnlineShopsPage() {
           </div>
         </section>
 
-        {/* 06 FAQ */}
+        {/* 06 ABOUT */}
+        <section className={styles.section} id="about">
+          <FadeUp className={styles.sectionLabel}>
+            <span className={styles.eyebrow}>06 — Хто робить</span>
+          </FadeUp>
+          <div className={styles.sectionBody}>
+            <FadeUp className={styles.about}>
+              <div className={styles.aboutHead}>
+                <Image
+                  className={styles.avatar}
+                  src={meWithLapsi}
+                  alt="Олександр Ратушний із собакою Лапсі"
+                  placeholder="blur"
+                  sizes="112px"
+                />
+                <div>
+                  <div className={`${styles.disp} ${styles.aboutName}`}>Олександр Ратушний</div>
+                  <div className={styles.aboutRole}>Веброзробник · Кременчук</div>
+                </div>
+              </div>
+              <p className={styles.p}>
+                Роблю магазин сам і відповідаю за все: дизайн, код, інтеграції й запуск. Ви спілкуєтесь напряму з тим,
+                хто робить, — без менеджерів і «зіпсованого телефону».
+              </p>
+            </FadeUp>
+            <FadeUp delay={0.1}>
+              <ul className={`${styles.caseFacts} ${styles.aboutFacts}`}>
+                {ABOUT_FACTS.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+              <a className={`${styles.ul} ${styles.aboutMore}`} href="/">
+                Детальніше про мене →
+              </a>
+            </FadeUp>
+          </div>
+        </section>
+
+        {/* 07 FAQ */}
         <section className={styles.section} id="faq">
           <FadeUp className={styles.sectionLabel}>
-            <span className={styles.eyebrow}>06 — Питання</span>
+            <span className={styles.eyebrow}>07 — Питання</span>
           </FadeUp>
           <FadeUp className={styles.sectionBody}>
             <div className={styles.faq}>
@@ -596,10 +650,10 @@ export default function OnlineShopsPage() {
           </FadeUp>
         </section>
 
-        {/* 07 CASE */}
+        {/* 08 CASE */}
         <section className={styles.section} id="case">
           <FadeUp className={styles.sectionLabel}>
-            <span className={styles.eyebrow}>07 — Кейс</span>
+            <span className={styles.eyebrow}>08 — Кейс</span>
           </FadeUp>
           <div className={styles.sectionBody}>
             <FadeUp>
@@ -646,7 +700,7 @@ export default function OnlineShopsPage() {
           </div>
         </section>
 
-        {/* 08 CONTACT */}
+        {/* 09 CONTACT */}
         <section className={styles.contact} id="contact">
           <FadeUp>
             <div className={styles.contactCard}>
@@ -654,7 +708,7 @@ export default function OnlineShopsPage() {
               <div className={styles.contactDots} aria-hidden="true" />
               <div className={styles.contactIntro}>
                 <span className={styles.eyebrow} style={{ color: "#A8A49B" }}>
-                  08 — Контакт
+                  09 — Контакт
                 </span>
                 <h2 className={`${styles.disp} ${styles.h2}`}>
                   Обговоримо <span className={styles.hl}>ваш магазин</span>?
