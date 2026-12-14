@@ -2996,7 +2996,7 @@ button.cc:hover .ccHint {
 }
 .hd {
   position: absolute;
-  display: block;
+  display: flex;
 }
 .hdFloat {
   --r: 0deg;
@@ -3154,8 +3154,8 @@ button.cc:hover .ccHint {
   right: 64px;
 }
 .hdPay {
-  bottom: -20px;
-  left: 16px;
+  bottom: -34px;
+  left: 20px;
 }
 .hfWrap {
   position: relative;
