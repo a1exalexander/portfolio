@@ -181,13 +181,6 @@
   transform: translateY(-2px);
   box-shadow: 4px 4px 0 var(--ink);
 }
-.ctaOutline {
-  border: 1.5px solid var(--ink);
-}
-.ctaOutline:hover {
-  background: var(--ink);
-  color: var(--paper) !important;
-}
 /* ───────── hero ───────── */
 .hero {
   position: relative;
@@ -2991,5 +2984,367 @@ button.cc:hover .ccHint {
 @keyframes hfFill {
   to {
     width: 100%;
+  }
+}
+
+/* ───────── hero decor: floating stickers ───────── */
+.hdLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.hd {
+  position: absolute;
+  display: block;
+}
+.hdFloat {
+  --r: 0deg;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transform: rotate(var(--r));
+}
+.hdTile .hdFloat {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.hdTileAccent .hdFloat {
+  background: var(--accent);
+}
+.hdPill .hdFloat {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.hdPillInk .hdFloat {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+.hdBadge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+.hdCursor {
+  position: absolute;
+  right: -14px;
+  bottom: -16px;
+  line-height: 0;
+}
+.hdCodeText {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  display: inline-flex;
+  align-items: center;
+}
+.hdCaret {
+  width: 2px;
+  height: 14px;
+  margin-left: 2px;
+  background: var(--accent);
+}
+.hdSpin {
+  display: inline-block;
+  color: var(--accent);
+}
+.hdToasts {
+  display: none;
+}
+.hdToast {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 8px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--ink);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.hdToastB {
+  opacity: 0;
+}
+.hdOk {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #22a06b;
+  color: #fff;
+  font-style: normal;
+  font-size: 11px;
+}
+
+/* tilt per sticker */
+.hdBag .hdFloat {
+  --r: -8deg;
+}
+.hdCode .hdFloat {
+  --r: 7deg;
+}
+.hdAi .hdFloat {
+  --r: 4deg;
+}
+.hdNp .hdFloat {
+  --r: -6deg;
+}
+.hdPay .hdFloat {
+  --r: 5deg;
+}
+
+/* positions — phones and tablets: around the headline / on the preview's corners */
+.hdBag {
+  /* centred on h1 line 2 (line-height 1.02) */
+  top: calc(var(--hd-h1, 194px) + 1.53em - 24px);
+  right: 62px;
+}
+.hdCode {
+  /* centred on h1 line 3 */
+  top: calc(var(--hd-h1, 194px) + 2.55em - 24px);
+  right: 4px;
+}
+.hdAi {
+  top: calc(var(--hd-h1, 194px) - 40px);
+  right: 0;
+}
+.hdBag,
+.hdCode {
+  font-size: clamp(36px, 7vw, 88px);
+}
+.hdBag .hdFloat,
+.hdCode .hdFloat {
+  font-size: 15px;
+}
+.hdCodeText {
+  font-size: 14px;
+}
+.hdNp {
+  top: -22px;
+  right: 64px;
+}
+.hdPay {
+  bottom: -20px;
+  left: 16px;
+}
+.hfWrap {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+}
+@media (max-width: 560px) {
+  .hero {
+    --hd-h1: 166px;
+  }
+}
+
+/* desktop: preview floats on the right, stickers fill the free space */
+@media (min-width: 1001px) {
+  .hfWrap {
+    display: contents;
+  }
+  .hero {
+    --hf-w: clamp(320px, 32vw, 400px);
+    --hf-top: calc(202px + min(90px, 7.14vw));
+  }
+  .hdBag {
+    top: 92px;
+    right: 300px;
+  }
+  .hdAi {
+    top: 128px;
+    right: 150px;
+  }
+  .hdCode {
+    top: 196px;
+    right: 28px;
+  }
+  .hdNp {
+    top: calc(var(--hf-top) + 20px);
+    right: calc(var(--hf-w) + 44px);
+  }
+  .hdPay {
+    top: calc(var(--hf-top) + 118px);
+    bottom: auto;
+    left: auto;
+    right: calc(var(--hf-w) + 92px);
+  }
+  .hdToasts {
+    display: block;
+    top: calc(var(--hf-top) + 352px);
+    right: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hd {
+    animation: hdIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .hdFloat {
+    animation: hdBob 6s ease-in-out infinite;
+  }
+  .hdBag {
+    animation-delay: 0.9s;
+  }
+  .hdBag .hdFloat {
+    animation-duration: 5.2s;
+  }
+  .hdAi {
+    animation-delay: 1.05s;
+  }
+  .hdAi .hdFloat {
+    animation-duration: 6.6s;
+    animation-delay: -2s;
+  }
+  .hdCode {
+    animation-delay: 1.2s;
+  }
+  .hdCode .hdFloat {
+    animation-duration: 5.8s;
+    animation-delay: -1s;
+  }
+  .hdNp {
+    animation-delay: 1.35s;
+  }
+  .hdNp .hdFloat {
+    animation-duration: 6.2s;
+    animation-delay: -3s;
+  }
+  .hdPay {
+    animation-delay: 1.5s;
+  }
+  .hdPay .hdFloat {
+    animation-duration: 7s;
+    animation-delay: -4s;
+  }
+  .hdToasts {
+    animation: none;
+  }
+  .hdToastA {
+    animation: hdToast 8s var(--ease) 1.6s infinite both;
+  }
+  .hdToastB {
+    animation: hdToast 8s var(--ease) 5.6s infinite both;
+  }
+  .hdCursor {
+    animation: hdClick 5.2s ease-in-out infinite;
+  }
+  .hdBadge {
+    animation: hdBadge 5.2s ease-in-out infinite;
+  }
+  .hdCaret {
+    animation: blink 1.1s steps(1) infinite;
+  }
+  .hdSpin {
+    animation: hdSpin 9s linear infinite;
+  }
+}
+@keyframes hdIn {
+  from {
+    opacity: 0;
+    transform: scale(0.4) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hdBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r));
+  }
+  50% {
+    transform: translateY(-7px) rotate(calc(var(--r) * -0.4));
+  }
+}
+@keyframes hdToast {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  6%,
+  42% {
+    opacity: 1;
+    transform: none;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+/* cursor drifts onto the bag and "clicks"; the badge answers */
+@keyframes hdClick {
+  0%,
+  100% {
+    transform: translate(14px, 12px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(-6px, -8px);
+  }
+  50% {
+    transform: translate(-6px, -8px) scale(0.82);
+  }
+  56% {
+    transform: translate(-6px, -8px) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-4px, -6px);
+  }
+}
+@keyframes hdBadge {
+  0%,
+  48% {
+    transform: scale(1);
+  }
+  54% {
+    transform: scale(1.45);
+    background: var(--accent);
+    color: var(--ink);
+  }
+  64%,
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes hdSpin {
+  to {
+    transform: rotate(360deg);
   }
 }

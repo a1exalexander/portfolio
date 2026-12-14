@@ -26,6 +26,7 @@ import { FadeUp } from "../mentor/_components/FadeUp";
 import { Bento } from "./_components/Bento";
 import { ContactButton } from "./_components/ContactButton";
 import { CostCalculator } from "./_components/CostCalculator";
+import { FlowStickers, HeroDecor } from "./_components/HeroDecor";
 import { HeroFlow } from "./_components/HeroFlow";
 import { LeadForm } from "./_components/LeadForm";
 import { Receipt } from "./_components/Receipt";
@@ -353,6 +354,7 @@ export default function OnlineShopsPage() {
         {/* HERO */}
         <section className={styles.hero}>
           <div className={styles.heroDots} aria-hidden="true" />
+          <HeroDecor />
           <span className={`${styles.eyebrow} ${styles.heroEyebrow} ${styles.up}`}>[ Інтернет-магазини для українського бізнесу ]</span>
           <h1 className={`${styles.disp} ${styles.h1}`}>
             <span className={`${styles.up} ${styles.d1}`}>Інтернет-магазин.</span>
@@ -370,9 +372,6 @@ export default function OnlineShopsPage() {
               <a className={`${styles.cta} ${styles.ctaAccent}`} href="#contact">
                 ОБГОВОРИТИ МАГАЗИН <Arrow />
               </a>
-              <a className={`${styles.cta} ${styles.ctaOutline}`} href="#price">
-                ЩО ВХОДИТЬ У $1000
-              </a>
             </div>
             <a className={styles.byline} href="#about">
               <Image className={styles.avatarSm} src={meAvatar} alt="" placeholder="blur" sizes="28px" />
@@ -382,7 +381,10 @@ export default function OnlineShopsPage() {
             </a>
           </div>
 
-          <HeroFlow className={`${styles.up} ${styles.d4}`} />
+          <div className={styles.hfWrap}>
+            <HeroFlow className={`${styles.up} ${styles.d4}`} />
+            <FlowStickers />
+          </div>
 
           <div className={styles.facts}>
             {[
