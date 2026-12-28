@@ -153,7 +153,7 @@ const COSTS: Cost[] = [
     key: "hosting",
     name: "СЕРВЕР (VPS)",
     legend: "#D9D5CC",
-    price: "$10–25",
+    price: "$10–30",
     per: "/ міс",
     text: "Тут «живе» сайт: власний сервер з Coolify — деплой з GitHub, працює 24/7. Ціна фіксована, без оплати за кожен запит, а Cloudflare перед ним безкоштовно кешує сторінки й відсіює ботів.",
     icon: <Logo name="hetzner.webp" alt="Hetzner" width={22} height={22} />,

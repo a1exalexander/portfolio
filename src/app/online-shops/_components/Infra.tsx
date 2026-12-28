@@ -22,16 +22,50 @@ type Host = "vps" | "vercel";
 type Db = "supabase" | "postgres";
 type ProviderKey = "hetzner" | "do" | "spaceship";
 
-// Rough monthly $ for a 2 vCPU / 4 GB server — enough for a shop + Coolify.
+// Server size: Coolify builds Next on the box (peaks ≈ 2.8 GB), so 4 GB is the
+// floor; Postgres next to it needs headroom, so 8 GB.
+const TIERS = { small: "2 vCPU · 4 GB", big: "4 vCPU · 8 GB" } as const;
+type Tier = keyof typeof TIERS;
+
+// Rough monthly $ incl. backups, excl. VAT (Dec 2026). Hetzner: CAX11 / CX33·CAX21;
+// Spaceship: Standard 2 / 3; DigitalOcean: Basic 4 GB / 8 GB + weekly backups.
+// adj nudges the combo meters per provider (reliability, predictable price).
 const PROVIDERS: {
   key: ProviderKey;
   name: string;
   logo: string;
-  price: number;
+  price: Record<Tier, number>;
+  adj: [number, number, number, number, number];
+  pro: string;
+  con: string;
 }[] = [
-  { key: "hetzner", name: "Hetzner", logo: "hetzner.webp", price: 10 },
-  { key: "spaceship", name: "Spaceship", logo: "spaceship.png", price: 12 },
-  { key: "do", name: "DigitalOcean", logo: "digitalocean.svg", price: 24 },
+  {
+    key: "hetzner",
+    name: "Hetzner",
+    logo: "hetzner.webp",
+    price: { small: 9, big: 16 },
+    adj: [0, 0, 0, 0, -1],
+    pro: "Hetzner: найкраща ціна за потужність, дата-центри в Європі",
+    con: "Hetzner: у 2026 двічі піднімав ціни, дешеві сервери часто розпродані",
+  },
+  {
+    key: "spaceship",
+    name: "Spaceship",
+    logo: "spaceship.png",
+    price: { small: 13, big: 27 },
+    adj: [0, -1, 0, 0, 0],
+    pro: "Spaceship: фіксована ціна, бекапи майже безкоштовні",
+    con: "Spaceship: молодий сервіс, дата-центри лише в США й Сінгапурі — далеко від України",
+  },
+  {
+    key: "do",
+    name: "DigitalOcean",
+    logo: "digitalocean.svg",
+    price: { small: 30, big: 58 },
+    adj: [1, 1, 0, 1, 0],
+    pro: "DigitalOcean: найнадійніший — SLA 99.99% і компенсація за простій",
+    con: "DigitalOcean: у 2–3 рази дорожче за Hetzner",
+  },
 ];
 
 const VERCEL_PRICE = 20;
@@ -73,14 +107,15 @@ const COMBOS: Record<`${Host}-${Db}`, Combo> = {
   },
   "vps-postgres": {
     title: "Усе на одному сервері",
-    tag: "Найдешевше",
+    tag: "Найдешевше з Hetzner",
     scores: [2, 3, 3, 2, 5],
     pros: [
-      "Найменша ціна — від ≈ $10 на місяць за сайт і базу",
+      "Не платите окремо за базу — з Hetzner ≈ $16 на місяць за все",
       "Без лімітів на запити, товари чи «засинання» бази",
       "Усі дані на вашому сервері",
     ],
     cons: [
+      "Потрібен потужніший сервер (8 GB): база й збірка сайту ділять памʼять",
       "Бекапи бази — наша відповідальність (Coolify зберігає їх у хмару)",
       "Сервер впав — недоступні і сайт, і база",
       "Більше адміністрування й питань безпеки",
@@ -206,16 +241,23 @@ export const Infra = () => {
   const combo = COMBOS[`${host}-${db}`];
   const p = PROVIDERS.find((x) => x.key === prov)!;
   const needsVps = host === "vps" || db === "postgres";
+  const pgInside = host === "vps" && db === "postgres";
+  const tier: Tier = pgInside ? "big" : "small";
   const total =
     (host === "vercel" ? VERCEL_PRICE : 0) +
-    (needsVps ? p.price : 0) +
+    (needsVps ? p.price[tier] : 0) +
     (db === "supabase" ? SUPABASE_PRICE : 0);
   const parts = [
     host === "vercel" && `Vercel Pro $${VERCEL_PRICE}`,
-    needsVps && `${p.name} ≈ $${p.price}`,
+    needsVps && `${p.name} ≈ $${p.price[tier]}`,
     db === "supabase" && `Supabase $${SUPABASE_PRICE}`,
   ].filter(Boolean);
-  const pgInside = host === "vps" && db === "postgres";
+  const scores = combo.scores.map((v, i) =>
+    Math.min(5, Math.max(1, v + (needsVps ? p.adj[i] : 0))),
+  );
+  const pros = needsVps ? [...combo.pros, p.pro] : combo.pros;
+  const cons = needsVps ? [...combo.cons, p.con] : combo.cons;
+  const pcKey = `${host}-${db}-${needsVps ? prov : ""}`;
   const vpsLogo = <Logo name={p.logo} alt="" width={16} height={16} />;
   const t = reduced ? { duration: 0 } : { duration: 0.45, ease };
 
@@ -279,7 +321,9 @@ export const Infra = () => {
               exit={{ opacity: 0, height: 0 }}
               transition={t}
             >
-              <span className={styles.eyebrow}>Сервер (VPS)</span>
+              <span className={styles.eyebrow}>
+                Сервер (VPS) · {TIERS[tier]}
+              </span>
               <div
                 className={styles.infProvs}
                 role="radiogroup"
@@ -296,7 +340,9 @@ export const Infra = () => {
                   >
                     <Logo name={x.logo} alt="" width={16} height={16} />
                     {x.name}
-                    <span className={styles.infProvPrice}>≈ ${x.price}</span>
+                    <span className={styles.infProvPrice}>
+                      ≈ ${x.price[tier]}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -317,7 +363,7 @@ export const Infra = () => {
               <span className={styles.infIco} aria-hidden="true">
                 🛒
               </span>
-              Покупець
+              <span className={styles.infLbl}>Покупець</span>
             </motion.div>
             <Wire />
             <AnimatePresence mode="popLayout" initial={false}>
@@ -339,16 +385,20 @@ export const Infra = () => {
                         aria-hidden="true"
                       />
                     </span>
-                    Cloudflare
-                    <small>CDN · захист</small>
+                    <span className={styles.infLbl}>
+                      Cloudflare
+                      <small>CDN · захист</small>
+                    </span>
                   </>
                 ) : (
                   <>
                     <span className={styles.infIco}>
                       <SiVercel size={14} aria-hidden="true" />
                     </span>
-                    Vercel Edge
-                    <small>CDN · захист</small>
+                    <span className={styles.infLbl}>
+                      Vercel Edge
+                      <small>CDN · захист</small>
+                    </span>
                   </>
                 )}
               </motion.div>
@@ -406,8 +456,10 @@ export const Infra = () => {
                           aria-hidden="true"
                         />
                       </span>
-                      Supabase
-                      <small>бекапи щодня</small>
+                      <span className={styles.infLbl}>
+                        Supabase
+                        <small>бекапи щодня</small>
+                      </span>
                     </div>
                   ) : (
                     <motion.div
@@ -483,8 +535,8 @@ export const Infra = () => {
                   <span>{m}</span>
                   <span className={styles.infBar}>
                     <span
-                      style={{ width: `${combo.scores[i] * 20}%` }}
-                      data-low={combo.scores[i] <= 2 ? "" : undefined}
+                      style={{ width: `${scores[i] * 20}%` }}
+                      data-low={scores[i] <= 2 ? "" : undefined}
                     />
                   </span>
                 </div>
@@ -494,7 +546,7 @@ export const Infra = () => {
 
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
-              key={`${host}-${db}`}
+              key={pcKey}
               className={styles.infPc}
               initial={reduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -502,12 +554,12 @@ export const Infra = () => {
               transition={{ duration: 0.3 }}
             >
               <ul className={styles.infPros}>
-                {combo.pros.map((x) => (
+                {pros.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
               <ul className={styles.infCons}>
-                {combo.cons.map((x) => (
+                {cons.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
