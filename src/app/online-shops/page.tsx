@@ -4,14 +4,13 @@ import type { ReactNode } from "react";
 import {
   SiAppwrite,
   SiCloudflare,
-  SiDigitalocean,
   SiDirectus,
   SiFirebase,
   SiGoogleads,
-  SiHetzner,
   SiMeta,
   SiNetlify,
   SiPocketbase,
+  SiPostgresql,
   SiRailway,
   SiRender,
   SiStrapi,
@@ -27,7 +26,9 @@ import { Bento } from "./_components/Bento";
 import { ContactButton } from "./_components/ContactButton";
 import { CostCalculator } from "./_components/CostCalculator";
 import { HeroFlow } from "./_components/HeroFlow";
+import { Infra } from "./_components/Infra";
 import { LeadForm } from "./_components/LeadForm";
+import { Logo } from "./_components/Logo";
 import { Receipt } from "./_components/Receipt";
 import { ShopMap } from "./_components/ShopMap";
 import { ScrollFocus } from "./_components/useScrollFocus";
@@ -94,7 +95,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "Кому належатиме сайт?",
-    a: "Вам. Домен, хостинг, база даних і всі сервіси оформлюються на вас, доступи отримуєте одразу.",
+    a: "Вам. Домен, сервер, база даних і всі сервіси оформлюються на вас, доступи отримуєте одразу.",
+  },
+  {
+    q: "Vercel чи свій сервер?",
+    a: "Залежить від потреб. Свій сервер (VPS + Coolify) — фіксована ціна від ≈ $10 на місяць, але оновлення й моніторинг на нас. Vercel — без адміністрування, але оплата за використання, і рахунок може рости разом із трафіком і ботами. Порівняння — в розділі «Інфраструктура».",
   },
   {
     q: "У мене вже є магазин на Prom, Хорошоп чи Wix. Можна перенести?",
@@ -145,22 +150,27 @@ const COSTS: Cost[] = [
   },
   {
     key: "hosting",
-    name: "ХОСТИНГ",
+    name: "СЕРВЕР (VPS)",
     legend: "#D9D5CC",
-    price: "$20",
+    price: "$10–25",
     per: "/ міс",
-    text: "Тут «живе» сайт: швидко відкривається й працює 24/7. Безкоштовний план Vercel — лише для некомерційних сайтів, тож для магазину потрібен Pro.",
-    icon: <SiVercel size={18} aria-label="Vercel" />,
-    links: [["Vercel Pro", "https://vercel.com/pricing"]],
+    text: "Тут «живе» сайт: власний сервер з Coolify — деплой з GitHub, працює 24/7. Ціна фіксована, без оплати за кожен запит, а Cloudflare перед ним безкоштовно кешує сторінки й відсіює ботів.",
+    icon: <Logo name="hetzner.webp" alt="Hetzner" width={22} height={22} />,
+    links: [
+      ["Hetzner", "https://www.hetzner.com/cloud"],
+      ["DigitalOcean", "https://www.digitalocean.com/pricing/droplets"],
+      ["Spaceship", "https://www.spaceship.com/hosting/virtual-machines/"],
+      ["Coolify", "https://coolify.io"],
+    ],
     alts: {
-      text: "Або Netlify, Cloudflare, Railway, Render чи власний сервер (VPS)",
+      text: "Або Vercel, Netlify, Railway чи Render — без адміністрування сервера, але з оплатою за використання. Для магазину потрібен платний план, від $20",
       icons: (
         <>
+          <SiVercel aria-label="Vercel" style={{ ["--c" as string]: "#000000" }} />
           <SiNetlify aria-label="Netlify" style={{ ["--c" as string]: "#00C7B7" }} />
           <SiCloudflare aria-label="Cloudflare" style={{ ["--c" as string]: "#F38020" }} />
           <SiRailway aria-label="Railway" style={{ ["--c" as string]: "#0B0D0E" }} />
           <SiRender aria-label="Render" style={{ ["--c" as string]: "#000000" }} />
-          <SiHetzner aria-label="Hetzner" style={{ ["--c" as string]: "#D50C2D" }} />
         </>
       ),
     },
@@ -175,15 +185,15 @@ const COSTS: Cost[] = [
     icon: <SiSupabase size={20} color="#3ECF8E" aria-label="Supabase" />,
     links: [["Supabase Pro", "https://supabase.com/pricing"]],
     alts: {
-      text: "Або Firebase, Appwrite, PocketBase, чи Strapi / Directus на своєму сервері (DigitalOcean, Hetzner ≈ $6–12)",
+      text: "Або Postgres на тому ж сервері — $0, але бекапи на нас. Чи Firebase, Appwrite, PocketBase, Strapi / Directus",
       icons: (
         <>
+          <SiPostgresql aria-label="PostgreSQL" style={{ ["--c" as string]: "#4169E1" }} />
           <SiFirebase aria-label="Firebase" style={{ ["--c" as string]: "#FFA000" }} />
           <SiAppwrite aria-label="Appwrite" style={{ ["--c" as string]: "#FD366E" }} />
           <SiPocketbase aria-label="PocketBase" style={{ ["--c" as string]: "#16161A" }} />
           <SiStrapi aria-label="Strapi" style={{ ["--c" as string]: "#4945FF" }} />
           <SiDirectus aria-label="Directus" style={{ ["--c" as string]: "#6644FF" }} />
-          <SiDigitalocean aria-label="DigitalOcean" style={{ ["--c" as string]: "#0080FF" }} />
         </>
       ),
     },
@@ -270,6 +280,7 @@ const CASE_FACTS = [
   "Адмінка з AI: переклади, SEO й описи товарів за фото",
   "Будь-яка кількість мов, листи клієнтам, «повідомити про наявність»",
   "Фід для Google Merchant і відстеження покупок у Google Ads",
+  "Переїхав з Vercel на Hetzner + Coolify: сервер за €7.69 замість ≈ $40–107 на місяць",
 ];
 
 const ABOUT_FACTS = [
@@ -279,7 +290,7 @@ const ABOUT_FACTS = [
   "SaaS, fintech, crypto, e-commerce",
 ];
 
-const TICKER = ["ШВИДКО", "З AI", "$1000", "НОВА ПОШТА", "PLATA BY MONO", "АДМІНКА", "ЛИСТИ КЛІЄНТАМ", "АНАЛІТИКА", "ВАШ ДОМЕН"];
+const TICKER = ["ШВИДКО", "З AI", "$1000", "НОВА ПОШТА", "PLATA BY MONO", "АДМІНКА", "ЛИСТИ КЛІЄНТАМ", "АНАЛІТИКА", "ВАШ ДОМЕН", "СВІЙ СЕРВЕР"];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -339,6 +350,7 @@ export default function OnlineShopsPage() {
             <a className={`${styles.ul} ${styles.navLink}`} href="#spec">Що входить</a>
             <a className={`${styles.ul} ${styles.navLink}`} href="#price">Ціна</a>
             <a className={`${styles.ul} ${styles.navLink}`} href="#how">Як працює</a>
+            <a className={`${styles.ul} ${styles.navLink}`} href="#infra">Сервер</a>
             <a className={`${styles.ul} ${styles.navLink}`} href="#costs">Витрати</a>
             <a className={`${styles.ul} ${styles.navLink}`} href="#case">Кейс</a>
             <a className={styles.navCta} href="#contact">
@@ -552,10 +564,29 @@ export default function OnlineShopsPage() {
           </div>
         </section>
 
-        {/* 04 COSTS */}
+        {/* 04 INFRASTRUCTURE */}
+        <section className={styles.section} id="infra">
+          <FadeUp className={styles.sectionLabel}>
+            <span className={styles.eyebrow}>04 — Інфраструктура</span>
+          </FadeUp>
+          <div className={styles.sectionBody}>
+            <FadeUp className={styles.smHead}>
+              <h2 className={`${styles.disp} ${styles.sectionTitle}`}>Де живе магазин — обираєте ви</h2>
+              <span className={styles.smDesc}>
+                Свій сервер чи хмара, керована база чи все в одному місці. Від цього залежать ціна, складність,
+                надійність і безпека. Перемикайте й дивіться, що змінюється.
+              </span>
+            </FadeUp>
+            <FadeUp delay={0.1}>
+              <Infra />
+            </FadeUp>
+          </div>
+        </section>
+
+        {/* 05 COSTS */}
         <section className={styles.section} id="costs">
           <FadeUp className={styles.sectionLabel}>
-            <span className={styles.eyebrow}>04 — Витрати на сайт</span>
+            <span className={styles.eyebrow}>05 — Витрати на сайт</span>
           </FadeUp>
           <div className={styles.sectionBody}>
             <CostCalculator>
@@ -582,20 +613,20 @@ export default function OnlineShopsPage() {
           </div>
         </section>
 
-        {/* 05 STEPS */}
+        {/* 06 STEPS */}
         <section className={styles.section} id="steps">
           <FadeUp className={styles.sectionLabel}>
-            <span className={styles.eyebrow}>05 — Як це відбувається</span>
+            <span className={styles.eyebrow}>06 — Як це відбувається</span>
           </FadeUp>
           <div className={styles.sectionBody}>
             <Steps />
           </div>
         </section>
 
-        {/* 06 ABOUT */}
+        {/* 07 ABOUT */}
         <section className={styles.section} id="about">
           <FadeUp className={styles.sectionLabel}>
-            <span className={styles.eyebrow}>06 — Хто робить</span>
+            <span className={styles.eyebrow}>07 — Хто робить</span>
           </FadeUp>
           <div className={styles.sectionBody}>
             <FadeUp className={styles.about}>
@@ -630,10 +661,10 @@ export default function OnlineShopsPage() {
           </div>
         </section>
 
-        {/* 07 FAQ */}
+        {/* 08 FAQ */}
         <section className={styles.section} id="faq">
           <FadeUp className={styles.sectionLabel}>
-            <span className={styles.eyebrow}>07 — Питання</span>
+            <span className={styles.eyebrow}>08 — Питання</span>
           </FadeUp>
           <FadeUp className={styles.sectionBody}>
             <div className={styles.faq}>
@@ -650,10 +681,10 @@ export default function OnlineShopsPage() {
           </FadeUp>
         </section>
 
-        {/* 08 CASE */}
+        {/* 09 CASE */}
         <section className={styles.section} id="case">
           <FadeUp className={styles.sectionLabel}>
-            <span className={styles.eyebrow}>08 — Кейс</span>
+            <span className={styles.eyebrow}>09 — Кейс</span>
           </FadeUp>
           <div className={styles.sectionBody}>
             <FadeUp>
@@ -700,7 +731,7 @@ export default function OnlineShopsPage() {
           </div>
         </section>
 
-        {/* 09 CONTACT */}
+        {/* 10 CONTACT */}
         <section className={styles.contact} id="contact">
           <FadeUp>
             <div className={styles.contactCard}>
@@ -708,7 +739,7 @@ export default function OnlineShopsPage() {
               <div className={styles.contactDots} aria-hidden="true" />
               <div className={styles.contactIntro}>
                 <span className={styles.eyebrow} style={{ color: "#A8A49B" }}>
-                  09 — Контакт
+                  10 — Контакт
                 </span>
                 <h2 className={`${styles.disp} ${styles.h2}`}>
                   Обговоримо <span className={styles.hl}>ваш магазин</span>?

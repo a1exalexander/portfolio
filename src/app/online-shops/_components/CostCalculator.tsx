@@ -9,11 +9,11 @@ import { CountUp } from "./CountUp";
 import { Logo } from "./Logo";
 import { useScrollFocus } from "./useScrollFocus";
 
-// Rough monthly $: domain ≈1.5 + hosting 20 + DB 25 ≈ 47, shown rounded to 50.
-const BASE = 50;
+// Rough monthly $: domain ≈1.5 + VPS ≈10 + Supabase 25 ≈ 37, shown rounded to 35.
+const BASE = 35;
 const BASE_SEGMENTS: Segment[] = [
   { key: "domain", label: "", grow: 2, bg: "#0E0E0E" },
-  { key: "hosting", label: "Хостинг", grow: 20, bg: "#D9D5CC" },
+  { key: "hosting", label: "Сервер", grow: 10, bg: "#D9D5CC" },
   { key: "db", label: "База даних", grow: 25, bg: "var(--accent)" },
 ];
 
@@ -126,7 +126,7 @@ export const CostCalculator = ({ children }: { children: ReactNode }) => {
         <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 520 }}>
           <h2 className={`${styles.disp} ${styles.sectionTitle}`}>Щоб сайт працював, є щомісячні витрати</h2>
           <span style={{ fontSize: 14, lineHeight: 1.6, color: "#55534E" }}>
-            Як оренда для звичайного магазину. Ці гроші йдуть не мені: ви платите напряму сервісам (домен, хостинг, база даних), і всі акаунти оформлюються на вас. Сума для інформації — може бути трохи менше або більше.
+            Як оренда для звичайного магазину. Ці гроші йдуть не мені: ви платите напряму сервісам (домен, сервер, база даних), і всі акаунти оформлюються на вас. Сума для інформації — може бути трохи менше або більше.
           </span>
         </div>
         <div className={styles.costTotal} aria-live="polite">

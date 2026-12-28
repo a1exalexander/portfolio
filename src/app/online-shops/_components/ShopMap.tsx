@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { SiGoogleanalytics, SiPosthog, SiResend, SiSupabase, SiVercel } from "react-icons/si";
+import { SiGoogleanalytics, SiPosthog, SiResend, SiSupabase } from "react-icons/si";
 import styles from "../page.module.css";
 import { Logo } from "./Logo";
 
@@ -21,19 +21,20 @@ const NODES: Node[] = [
   {
     label: "Сайт",
     title: "Покупець відкриває сайт",
-    text: "Домен — адреса магазину, хостинг — сервер, де він працює 24/7. Сторінки відкриваються швидко, а Google добре їх індексує.",
+    text: "Домен — адреса магазину, сервер (VPS з Coolify) — місце, де він працює 24/7. Cloudflare віддає сторінки швидко й відсіює ботів, а Google добре їх індексує.",
     services: [
-      [<SiVercel key="v" size={16} aria-hidden="true" />, "Vercel"],
+      [<Logo key="h" name="hetzner.webp" alt="" width={16} height={16} />, "Hetzner"],
+      [<Logo key="c" name="coolify.webp" alt="" width={16} height={16} />, "Coolify"],
       [<span key="d" className={styles.smDomain}>.ua</span>, "домен"],
     ],
-    cost: "≈ $21 / міс",
+    cost: "≈ $11 / міс",
   },
   {
     label: "Каталог",
     title: "Обирає товар",
     text: "Товари, ціни, залишки й фото зберігаються в базі даних. Змінюєте їх в адмінці — на сайті оновлюється одразу.",
     services: [[<SiSupabase key="s" size={16} color="#3ECF8E" aria-hidden="true" />, "Supabase"]],
-    cost: "$25 / міс",
+    cost: "$25 / міс або $0 на сервері",
   },
   {
     label: "Оплата",
