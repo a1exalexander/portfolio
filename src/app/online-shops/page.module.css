@@ -1511,6 +1511,10 @@
   gap: 8px;
   overflow: hidden;
 }
+/* room for the active chip's offset shadow inside the clipped (height-animated) wrapper */
+.infCtl .infProvs {
+  padding: 0 4px 4px 0;
+}
 .infSeg {
   display: inline-flex;
   padding: 3px;
@@ -1520,6 +1524,8 @@
 }
 .infSegBtn {
   position: relative;
+  display: inline-flex;
+  align-items: center;
   height: 36px;
   padding: 0 14px;
   border: 0;
@@ -1618,15 +1624,24 @@
 }
 .infNode {
   flex: none;
+  position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  justify-content: center;
   width: 96px;
   font-size: 12px;
   font-weight: 700;
   text-align: center;
   line-height: 1.25;
+}
+/* Label hangs under the icon so every icon, box and wire share one centre line */
+.infLbl {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 .infNode small {
   font-size: 10px;
@@ -1642,7 +1657,6 @@
   border-radius: 12px;
   background: var(--card);
   font-size: 18px;
-  margin-bottom: 2px;
 }
 .infBox {
   flex: none;
@@ -1705,7 +1719,7 @@
   min-width: 18px;
   max-width: 96px;
   height: 0;
-  margin: 0 6px 22px;
+  margin: 0 6px;
   border-top: 2px dashed var(--line);
 }
 .infWire span {
@@ -1766,6 +1780,14 @@
   }
   .infBox {
     max-width: 220px;
+  }
+  .infNode {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .infLbl {
+    position: static;
   }
   @keyframes infRun {
     0% { top: 0; opacity: 0; }

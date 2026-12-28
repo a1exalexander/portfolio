@@ -77,7 +77,8 @@ export const ShopMap = () => {
   const inView = useInView(ref, { amount: 0.4 });
   const reduced = useReducedMotion();
   const [step, setStep] = useState(0);
-  // Hover or keyboard focus pauses auto-advance so the user can read
+  // Only keyboard focus pauses auto-advance: a resting mouse cursor
+  // (common while scrolling) used to freeze it for good.
   const [paused, setPaused] = useState(false);
   const playing = inView && !reduced && !paused;
   const n = NODES[step];
@@ -93,9 +94,7 @@ export const ShopMap = () => {
     <div
       ref={ref}
       className={styles.sm}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
+      onFocus={(e) => setPaused(e.target.matches(":focus-visible"))}
       onBlur={() => setPaused(false)}
     >
       <div className={styles.smTrack} role="tablist" aria-label="Шлях одного замовлення через сервіси магазину">
