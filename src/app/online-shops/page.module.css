@@ -1493,7 +1493,430 @@
   letter-spacing: 0.02em;
 }
 
-/* ───────── 04 costs ───────── */
+/* ───────── 04 infrastructure ───────── */
+.inf {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.infCtls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: flex-start;
+}
+.infCtl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+.infSeg {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+}
+.infSegBtn {
+  position: relative;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.infSegOn {
+  color: var(--paper);
+}
+.infSegPill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--ink);
+}
+.infSegIn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+/* Light logos stay readable on the dark pill */
+.infSegOn .infSegIn img,
+.infSegOn .infSegIn svg {
+  background: #fff;
+  border-radius: 4px;
+  padding: 1px;
+  box-sizing: content-box;
+}
+.infProvs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.infProv {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition: border-color 0.2s ease, background-color 0.2s ease, filter 0.3s ease, opacity 0.3s ease;
+}
+.infProv:hover {
+  filter: none;
+  opacity: 1;
+}
+.infProvOn {
+  border-color: var(--ink);
+  background: var(--card);
+  filter: none;
+  opacity: 1;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.infProvPrice {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.infBoard {
+  display: grid;
+  background: var(--card);
+  border: 1px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+}
+
+/* diagram */
+.infMap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  min-height: 200px;
+  background:
+    radial-gradient(circle, var(--line-soft) 1px, transparent 1.2px) 0 0 / 16px 16px,
+    var(--paper);
+  border-bottom: 1px solid var(--ink);
+}
+.infNode {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 96px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.25;
+}
+.infNode small {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.infIco {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+.infBox {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--card);
+  max-width: 230px;
+}
+.infBoxVps {
+  border-style: dashed;
+}
+.infBoxHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.infCoolify {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #f1ebff;
+  color: #6b36f5;
+  font-size: 10px;
+}
+.infChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.infChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.infDbCol {
+  display: flex;
+  align-items: center;
+}
+
+/* wire with running request packets */
+.infWire {
+  position: relative;
+  flex: 1 1 18px;
+  min-width: 18px;
+  max-width: 96px;
+  height: 0;
+  margin: 0 6px 22px;
+  border-top: 2px dashed var(--line);
+}
+.infWire span {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+.infDbCol .infWire {
+  width: 72px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inf[data-play] .infWire span {
+    animation: infRun 1.8s linear infinite;
+  }
+  .inf[data-play] .infWire span + span {
+    animation-delay: 0.9s;
+  }
+  .inf[data-play] .infWireBoth span + span {
+    animation-name: infBack;
+    background: #3ecf8e;
+  }
+}
+@keyframes infRun {
+  0% { left: 0; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { left: calc(100% - 8px); opacity: 0; }
+}
+@keyframes infBack {
+  0% { left: calc(100% - 8px); opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { left: 0; opacity: 0; }
+}
+@media (max-width: 640px) {
+  .infMap,
+  .infDbCol {
+    flex-direction: column;
+  }
+  .infWire {
+    flex: none;
+    width: 0;
+    min-width: 0;
+    height: 40px;
+    margin: 6px 0;
+    border-top: 0;
+    border-left: 2px dashed var(--line);
+  }
+  .infDbCol .infWire {
+    width: 0;
+  }
+  .infWire span {
+    top: 0;
+    left: -5px;
+  }
+  .infBox {
+    max-width: 220px;
+  }
+  @keyframes infRun {
+    0% { top: 0; opacity: 0; }
+    15%, 85% { opacity: 1; }
+    100% { top: calc(100% - 8px); opacity: 0; }
+  }
+  @keyframes infBack {
+    0% { top: calc(100% - 8px); opacity: 0; }
+    15%, 85% { opacity: 1; }
+    100% { top: 0; opacity: 0; }
+  }
+}
+
+/* price, meters, pros/cons */
+.infInfo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 40px;
+  padding: 24px;
+}
+.infLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+@media (max-width: 860px) {
+  .infInfo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.infPrice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px 16px;
+}
+.infPrice > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.infPriceNum {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.infPlus {
+  color: var(--accent);
+}
+.infParts {
+  font-size: 12px;
+  color: var(--muted);
+}
+.infComboHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.infTag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+.infMeters {
+  display: grid;
+  gap: 8px;
+}
+.infMeter {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.infBar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.infBar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ink);
+  transition: width 0.6s var(--ease), background-color 0.3s ease;
+}
+.infBar span[data-low] {
+  background: var(--accent);
+}
+.infPc {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (max-width: 480px) {
+  .infMeter {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+}
+.infPros,
+.infCons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.infPros li,
+.infCons li {
+  position: relative;
+  padding-left: 22px;
+}
+.infPros li::before,
+.infCons li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+}
+.infPros li::before {
+  content: "+";
+  color: #1f9d55;
+}
+.infCons li::before {
+  content: "−";
+  color: var(--accent);
+}
+.infNote {
+  margin: 0;
+  padding: 14px 18px;
+  border: 1.5px dashed var(--ink);
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.infNote strong {
+  color: var(--ink);
+}
+
+/* ───────── 05 costs ───────── */
 .costHead {
   display: flex;
   flex-wrap: wrap;
